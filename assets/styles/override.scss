@@ -4,6 +4,7 @@
   --text: #354d60;
   --muted: #586d7a;
   --accent: #ab3926;
+  --author-color: #00658a;
   --rule: #dfe5e7;
   --paper: #fff;
   --tint: #f6f8fa;
@@ -15,6 +16,7 @@ html[data-theme='dark'] {
   --text: #d7e1e8;
   --muted: #adbdcc;
   --accent: #ffac87;
+  --author-color: #70d8ff;
   --rule: #344a5e;
   --paper: #102132;
   --tint: #172d40;
@@ -141,6 +143,34 @@ html[data-theme=dark] .join .main-action, html[data-theme=dark] .recruit .main-a
   .feather { flex-shrink: 0; width: .95em; height: .95em; }
   p { font-size: .98rem; color: var(--muted); margin: 0; }
 }
+.research-topics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  h3 { text-wrap: balance; }
+  .story-spotlight {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    a {
+      display: grid; grid-template-columns: minmax(7.5rem, 16%) 1fr;
+      gap: 1.6rem; align-items: center;
+    }
+    .story-copy { padding: 0; }
+    .byline { margin: 0 0 .2rem; }
+    h3 { font-size: 1.14rem; margin: 0 0 .35rem; }
+    p { font-size: .94rem; }
+  }
+  @media (max-width: 1180px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4%;
+  }
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+    .story-spotlight {
+      a { grid-template-columns: 5rem 1fr; gap: 1rem; align-items: start; }
+      img { aspect-ratio: 1; }
+    }
+  }
+}
 .bio {
   display: grid; grid-template-columns: 1.13fr 1fr; gap: 8%;
   h2 { margin: 1rem 0 .6rem; }
@@ -206,6 +236,9 @@ nav.lab-tabs {
 }
 html[lang="zh-CN"] {
   .eyebrow { font-size: .96rem; letter-spacing: .08em; }
+  @media (min-width: 1181px) {
+    .research-topics .story:not(.story-spotlight) h3 { font-size: clamp(1.1rem, 1.5vw, 1.28rem); }
+  }
   .lab-hero .research-focus { font-size: clamp(1.05rem, 1.55vw, 1.5rem); letter-spacing: .06em; }
   .academic h2, .lab-page h1, .lab-page h2 { letter-spacing: 0; }
 }
@@ -222,6 +255,10 @@ html[lang="zh-CN"] {
   }
 }
 @media (min-width: 721px) and (max-width: 1199px) {
+  .kind-home .lab-hero[data-view^="shore"]::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(ellipse 48% 50% at 19% 8%, var(--hero-sky) 16%, transparent 85%);
+  }
   .lab-hero .container { padding-top: calc(5vw - 14px); }
   .lab-hero .container h1 { margin-top: .9rem; }
   .lab-hero .lab-actions { margin-top: 1.25rem; }
@@ -234,6 +271,9 @@ html[lang="zh-CN"] {
 @media (max-width: 1050px) {
   .lab-hero { height: 470px; }
   .lab-hero .panorama { object-position: 46% center; }
+  // Keep the main building to the right without cutting off its neighbours.
+  .kind-home .lab-hero[data-view^="shore"] .panorama { object-position: 85% bottom; }
+  .kind-home .lab-hero[data-view^="jiageng"] .panorama { object-position: 93% bottom; }
   .lab-hero .container h1 { font-size: 3.8vw; }
   .recruit { gap: 4%; }
   .history li { grid-template-columns: 7.5rem 1fr; }
@@ -267,6 +307,9 @@ html[lang="zh-CN"] {
     .research-focus { max-width: 100%; margin-top: .9rem; }
   }
   .lab-hero .lab-actions, html a.main-action { font-size: .88rem; }
+  .kind-home .lab-hero[data-view^="shore"] .lab-actions a:not(.main-action) {
+    padding: .75rem .9rem; border-radius: .55rem; background: var(--hero-secondary);
+  }
   html a.main-action { padding: .75rem 1rem; }
   .stories, .resource-cards, .directory-row { grid-template-columns: 1fr; gap: 1.75rem; }
   .academic, .lab-page { padding: 2.65rem 0; }

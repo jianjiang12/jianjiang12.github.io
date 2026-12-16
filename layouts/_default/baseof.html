@@ -22,7 +22,10 @@
   <meta name="description" content="{{ or .Description (.Summary | plainify) $ui.description }}">
   {{ partial "header.html" . }}
   {{ partial "opengraph.html" . }}
-  {{ with resources.Get "scripts/core/theme-scheme.js" }}<script>{{ .Content | safeJS }}</script>{{ end }}
+  {{ $theme := site.Params.features.theme.services }}
+  {{ with resources.Get "scripts/core/theme-scheme.js" }}
+    <script data-default="{{ $theme.default }}" data-day-start="{{ $theme.dayStart }}" data-night-start="{{ $theme.nightStart }}">{{ .Content | safeJS }}</script>
+  {{ end }}
 </head>
 <body id="page-start" class="type-{{ .Type }} kind-{{ .Kind }}{{ if $post }} article-page{{ end }}">
   {{ partial "navigators/navbar.html" . }}
@@ -45,7 +48,7 @@
       {{ if ne .Layout "profile" }}<h1>{{ $title }}</h1>{{ end }}
   {{ end }}
       {{ block "content" . }}{{ end }}
-      {{ if $post }}{{ block "toc" . }}{{ end }}{{ end }}
+      {{ if and $post .Fragments.Headings }}{{ block "toc" . }}{{ end }}{{ end }}
     </main>
   {{ partial "academic-footer.html" . }}
   {{ partial "scripts.html" . }}

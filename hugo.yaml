@@ -34,8 +34,8 @@ disableKinds: [taxonomy, term, RSS]
 params:
   groupName: Jiang Group
   headline: ['Molecular Dynamics', 'at Surfaces & Interfaces']
-  background: images/site/xiamen-coast.png
-  darkBackground: images/site/xiamen-dusk.png
+  background: images/site/xiamen-coast-shore.png
+  darkBackground: images/site/xiamen-dusk-shore.png
   logo:
     main: images/site/molecule.svg
     inverted: images/site/molecule.svg
@@ -57,6 +57,8 @@ params:
       services:
         light: true
         dark: true
-        default: light
+        default: auto
+        dayStart: 7
+        nightStart: 19
   footer:
     template: academic-footer.html

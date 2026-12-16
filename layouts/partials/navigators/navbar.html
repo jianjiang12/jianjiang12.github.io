@@ -52,7 +52,7 @@
       </li>
       <li><a href="{{ (site.GetPage "/join").RelPermalink }}">{{ $ui.join }}</a></li>
     </ul>
-    <ul class="lab-tools" data-theme-label="{{ $ui.theme }}">
+    <ul class="lab-tools">
       {{ partial "navigators/lang-selector.html" . }}
       {{ partial "navigators/theme-selector.html" . }}
       <li class="menu-switch"><button type="button" aria-controls="lab-menu" aria-expanded="false" aria-label="{{ $ui.menu }}"><i data-feather="menu"></i></button></li>

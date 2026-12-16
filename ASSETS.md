@@ -4,16 +4,64 @@
 
 ## 照片与插图
 
-- 首页默认使用[海蓝晴昼](assets/images/site/xiamen-coast.png)，深色模式使用[深蓝暮色](assets/images/site/xiamen-dusk.png)。
+- 首页使用榕荫远眺的[日间图](assets/images/site/xiamen-coast-shore.png)和[夜间图](assets/images/site/xiamen-dusk-shore.png)。另备嘉庚广场的[日间图](assets/images/site/xiamen-coast-jiageng.png)和[夜间图](assets/images/site/xiamen-dusk-jiageng.png)。两组日景都以 Lax119 的实景照片 [Sunset at XMU](https://commons.wikimedia.org/wiki/File:Sunset_at_XMU.jpg) 为构图参考，夜景分别从对应日景生成。
+- 画面采用从芙蓉湖对岸看向嘉庚广场的视角。参考[厦大新闻网的嘉庚楼群介绍](https://news.xmu.edu.cn/info/1771/476361.htm)，从左向右依次为钟铭选楼、祖营楼、颂恩楼、成枫楼、保欣丽英楼。取景向左延伸，让楼群整体位于画面右侧。保留颂恩楼与中央台阶的对位，楼体细节、树木、光照与水面均为插画表现。
+- 旧版[海蓝晴昼](assets/images/site/xiamen-coast.png)和[深蓝暮色](assets/images/site/xiamen-dusk.png)保留在本地配色预览页。
 - [原版珊瑚晚霞](assets/images/site/xiamen-interface.png)包含湖面和六角碳晶格，校园前方保留平静的湖水、倒影和完整岸线。双子塔移到校园后方。参考图依次为 Lax119 的 [Sunset at XMU](https://commons.wikimedia.org/wiki/File:Sunset_at_XMU.jpg)（公有领域）和 Mx. Granger 的 [Xiamen scenery](https://commons.wikimedia.org/wiki/File:Xiamen_scenery.jpg)（CC0）。
-- [首页水分子图层](assets/images/site/water-network.svg)与背景共用 1944 × 809 的画布，按相同规则裁剪。示意图包含弯曲的三分子链、一对分子和三个分散分子，三处浅色点线从供体 H 指向相邻的受体 O。每个分子的两根 O–H 向量相差 104.5°，参考[水分子的平衡几何结构](https://www.nature.com/articles/s41467-025-58608-6)。图中的比例与位置便于辨认，不代表特定模拟轨迹。
+- [首页水分子图层](assets/images/site/water-network.svg)使用 1944 × 809 的画布，与背景按相同规则裁剪。前景是一条弯曲的三分子链，两侧各有一对水分子，另有两个分子分散在远近两处。四条浅色点线从供体 H 指向相邻的受体 O。每个分子的两根 O–H 向量相差 104.5°，参考[水分子的平衡几何结构](https://www.nature.com/articles/s41467-025-58608-6)。这是示意图，未采用特定模拟轨迹。调整排布时，修改 `trimer`、`left-pair`、`right-pair`、`near-water` 或 `far-water` 整组的 `transform` 即可保持组内几何关系。
 - [厦门实景新闻配图](assets/images/posts/campus.jpg)采用上述第二张照片。
-- 三个研究方向的插图依次为[限域水与冰](assets/images/posts/ice.png)、[界面与极端条件](assets/images/posts/surface.png)和[机器学习势能模型](assets/images/posts/model.png)。
+- 四个研究方向采用同一版画风格。[表界面动力学模拟](assets/images/posts/interfaces-water.png)展示固液、固气和气液界面。[极端环境的物性研究](assets/images/posts/pressure-cell.png)展示金刚石对顶砧之间的高温高压样品。[计算化学方法应用与开发](assets/images/posts/sampling-landscape.png)以水分子和跨越能垒的虚线路径示意增强采样。[化学与材料中的人工智能](assets/images/posts/chemistry-ai.png)展示晶格与神经网络。特色专题[纳米限域水](assets/images/posts/ice.png)使用原版冰层插图。五幅插图均为 ImageGen 生成的概念示意。
+- [界面与极端条件](assets/images/posts/surface.png)和[原版紫色势能面](assets/images/posts/model.png)留作备用。
 - [课题组标志](assets/images/site/molecule.svg)、[限域示意图](assets/images/posts/slit.svg)和[结冰示意图](assets/images/posts/crystal.svg)为手工编写的 SVG，可直接编辑。
 - [江健教授头像](assets/images/members/jian-jiang.jpg)来自[厦门大学化学化工学院教师主页](https://chem.xmu.edu.cn/info/1421/123635.htm)。
 - [通用头像](assets/images/members/avatar.png)由内置 ImageGen 生成，供预览样例和无照片的成员使用。
+- [马尾](assets/images/members/avatar-ponytail.png)、[短发](assets/images/members/avatar-bob.png)和[长发](assets/images/members/avatar-long.png)三款示意头像由 ImageGen 根据通用头像生成。发型和配色用于区分成员卡片，未使用本人照片。
 
 ## ImageGen 提示词
+
+以下四张使用内置 ImageGen 生成。背景源图约为 2.4∶1，水分子由网页另行叠加。
+
+### 嘉庚广场日间，用实景照片取景
+
+```text
+Create a new ultra-wide 2.40:1 full-bleed illustrated panorama based STRICTLY on the geography of the supplied documentary photograph of the Jiageng complex across Furong Lake at Xiamen University. This photo is the ONLY composition reference. The exact relationship and order of the FIVE buildings is essential. Luminous, highly crafted Japanese animation background art in clear blue daytime, with delicate gouache brushwork on the plants, airy space, subtle painterly reflections, coastal summer light. No typography or graphics.
+
+FRAMING: pull the camera back and extend the picture extensively to the LEFT, as though the original photo sits as a smaller rectangular view inside the RIGHT HALF of a much wider scene. Keep the photographed campus facing the viewer from across the lake. Preserve the architectural axis of the group as one unit. That axis is to sit about 68–70% from the left edge of the whole panorama. The whole photographed ensemble is in the middle distance. The tall tower must be centered WITHIN its own five-building ensemble but distinctly to the RIGHT in the panoramic picture. Target its roof about 32% down the picture and its foot about 58% down. Keep it architectural, relatively small and softly lit in cool atmospheric perspective. No relocated towers.
+
+GEOMETRY: exactly as seen in the photo, the silhouette from left to right consists of TWO distinct short 6-story academic blocks, a gap, ONE taller pale ivory 21-story rectangular tower with a dark recessed vertical arched window bay, stepped shoulders and an orange tiled tapering traditional Chinese roof with two upswept corners, a gap, TWO more short 6-story academic blocks. Each of the FOUR flanking buildings has a stepped end wall with red brick detailing, central arched window and low red tiled pitched roof, cream stone facades. Do not put any building IN FRONT of the tower. A long low connecting colonnade, a gentle run of broad steps down towards a DRY pale plaza on the shore, a low stone balustrade along the raised lake edge, all aligned to the tower axis. Use small green trees for scale. Below the steps, an unbroken waterline at around 63% of the frame and broken, rippled reflections falling down vertically beneath their respective buildings. Absolutely NO green-roofed dormitories, no other red brick arcades, bridges, mountains, skyscrapers, sails or additional towers. No people. Do not delete any of the five buildings.
+
+NEW PANORAMIC LEFT: quiet pale azure sky with broad gossamer white clouds, low sunlit leafy distant shore to the far left, rich clear lake, a few daubs of hazy reflected light on the surface. The upper left 46% wide by 55% high must stay very light, calm and empty, reserved for future type. The scientific detail is the foreground: the blue rippling lake transitions toward the viewer smoothly into an extreme close-up of a delicate transparent turquoise water film over a flat graphene sheet of small metallic silver atoms connected in perfect regular hexagons by narrow silver rods ONLY in the bottom rightmost corner (x>54%, y>80%), in strong foreshortened perspective. Keep enough open water to see the reflections above it. The lattice is a quiet detail, no floating spheres or water molecules, they will be placed separately. No lines, labels, signatures, words, emblems, borders, flares, logos or UI. Keep a wide 2.4:1 frame.
+```
+
+### 嘉庚广场夜间，以嘉庚广场日间为底图
+
+```text
+Only change the LIGHTING of this exact panorama from daylight into beautifully luminous deep blue summer NIGHT. Use the input picture as a strictly fixed registration plate. Keep all objects at their existing pixel locations, 2.40:1 frame, same camera. The five buildings must remain exactly together in the right half in the sequence short, short, tall, short, short. Keep the same central staircase and plaza, reflections, rooftop details, windows, lawn, colonnade, tree line, water, hexagonal sheet, proportions, perspective and scale. Do not move any structure, even slightly. No new buildings.
+
+Art direction: serene cinematic moonlit evening at Xiamen University, navy blue and clear Prussian blue sky, dainty cobalt rim light on wispy scattered clouds, one small gentle pearly moon in the sky well apart from and to the LEFT of the main building, positioned at x=54% and y=29%. Deep and quietly graduated navy (#0a274c) on the entire left behind future white text, blue to the horizon, no sunset. A few warm amber windows in each of the 5 buildings, soft architectural lighting picks out the red-brown roofs, steps and the bank, warm broken reflections descending vertically to the lake. Keep a softly illuminated lawn and shore, translucent deep sapphire rippling water, blue and silver moon glints on the thin transparent water film over the atomic lattice on the lower right, crystal clear visibility without neon or bright white lines. Artistic, softly painted anime background, deep colors with gentle highlights, no black crush. No text, signs, graphics, people, added molecules, birds, fireworks, sky full of stars, skyscrapers, or frame. Only relight.
+```
+
+### 榕荫远眺日间，用实景照片取景
+
+```text
+Make a NEW wide, summery gouache landscape illustration, a fresh spatially faithful interpretation of the single source photo taken across Furong Lake at Xiamen University. Output a horizontal 2.40:1 panorama. Use one distinctive view: from beneath the edge of a nearby shady banyan bough looking across the water to a very distant group of five academic buildings. With one's eye just above the lake, the near water and its transparent microstructure hold attention. An elegant natural slice of daily campus life, like a delicate Japanese animated feature background with a hint of Chinese watercolor, light mineral blues, cyan and wet jade green. Layered, slightly hazy, not a formal architectural portrait. No urban skyline, no mountains.
+
+Keep the photographic silhouette of the ENTIRE GROUP of buildings locked together as a SMALL background detail far across the lake occupying ONLY x=55% to x=89% and y=39%–61%. Do not relocate the tower relative to the other four buildings. Preserve the original frontal view with exactly five buildings in the same order as the photograph: two short flanking academic blocks with stepped brick gables, one tall rectangular white tower in the middle of that ensemble with its signature stepped shoulders, large vertical arched window facade and curved orange hip roof at x=72% of the canvas, then two more short matching gabled blocks. Their walls are ivory and warm gray with sun-faded terracotta red details. Keep all at the same distance, connected by a two-storey gallery on an open dry plaza with wide steps in line with the central building down to a low stone embankment at y=64%. Soft tree masses to their sides, a few palms. Distant blue atmospheric perspective. Soft, broken reflections beneath the buildings. Never put the tower in the center of the entire panorama, never paint new dormitories, no green roofed building, no high-rise towers or temple.
+
+At the very upper RIGHT corner, the nearby bough with a few graceful trailing banyan roots and thin clusters of backlit green leaves arching over the TOP edge as a natural frame, light shining through the leaves, restrained and never obscuring any roof. A SINGLE quite small white egret in flight, wings low in downstroke, skimming just above the lake near x=48% y=66%, about 7% of the width, a little ripple behind it. A handful of crisply painted out-of-focus leaves of the bank closest to us at the bottom left corner. Keep the upper LEFT 47% entirely open sky down to half the picture height: luminous hushed powder blue for a title to be overlaid later. No people, no sun disk.
+
+The last 24% of the image shows translucent rippling blue water which gradually reveals an extremely close thin water film on a scientifically precise perfectly regular flat honeycomb lattice of silver carbon spheres connected by thin silver rods in perspective ONLY at the bottom right. The hexagons get a little larger toward the viewer, strong oblique foreshortening and delicate light caustics. No other atoms or floating molecules. No words, emblems, symbols, labels, border or text. Unbroken extra wide unlettered image.
+```
+
+### 榕荫远眺夜间，以榕荫远眺日间为底图
+
+```text
+Create a beautiful moonlit NIGHT colorway of this exact 2.4:1 painted panorama. This is only a relighting task for an image that will toggle from daytime to night in place. Preserve the entire composition, original framing and EXACT coordinates of ALL elements in the input picture. Especially preserve the Xiamen University five-building complex on the right in the correct sequence: two low side buildings, one tall ivory main tower on axis with the broad steps and plaza, two more low side buildings. Keep the tower soft and atmospheric in the background at x=73%, never move it and never alter its scale or architectural form. Keep the distant trees, one little white egret grazing the lake at x=47% with its reflection and delicate tracery of ripples, and both the foreground upper-right bough and out-of-focus bottom-left leaves. Preserve every detail of the thin blue water film and hexagonal molecular lattice at bottom right, only relight with soft blue-green and silver moon glints.
+
+NEW LIGHTING. Quiet, richly luminous moonlight at the height of summer, sophisticated East Asian animation watercolor background art, poetic and very legible. The open sky over the entire LEFT half should now be a smooth, dark, deep Prussian blue (#0a274c to #11365b) for future white lettering. Cool blue light daintily outlining a few small drifting wisps of clouds. Add one little soft pearl white moon around x=54% y=33%, no more than 3% of the height, glimmering on the water. The foliage turns lapis, dark jade and teal with softly defined cool edges. A few ivory amber lights glowing in windows and the low gallery of the group of buildings, reflected as broken fine warm strokes on still deep sapphire water. Soft light on the shore, steps and lawn. No heavy outlining, no pitch black or murky colors. Keep the white bird luminous. No added buildings, trees, other animals, stars, planets, text, signs, people, water molecules, ball graphics, logos or UI. No borders or change of angle. Full 2.40:1 panorama.
+```
+
+### 早期配色和构图
 
 先生成水分子初稿。编辑首页时依次传入初稿、校园照片和厦门风景照片，保留左半边的标题空间。标题文字由网页单独渲染。
 

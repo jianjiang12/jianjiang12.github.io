@@ -28,8 +28,13 @@
   border-top: 1px solid var(--rule);
   padding: 1.35rem 0;
   &:last-child { padding-bottom: 0; }
-  span { color: var(--accent); font-weight: 700; }
+  > span { color: var(--accent); font-weight: 700; }
+  .paper-authors { margin: .32rem 0 0; font-size: .94rem; color: var(--muted); line-height: 1.5; }
   em { text-align: right; line-height: 1.4; color: var(--muted); }
+}
+// Toha sets an !important text color on all strong elements in both themes.
+html .paper-authors span > strong {
+  font-weight: 800; color: var(--author-color) !important; white-space: nowrap;
 }
 
 .paper-browser {

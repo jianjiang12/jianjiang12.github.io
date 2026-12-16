@@ -1,9 +1,10 @@
 {{ $ui := (index hugo.Data site.Language.Lang).site }}
 {{ $image := partial "helpers/get-hero.html" (dict "context" . "width" "840x") }}
-<article class="story" data-channel="{{ .Params.channel }}" data-category="{{ .Params.category }}">
+<article class="story{{ if .Params.spotlight }} story-spotlight{{ end }}" data-channel="{{ .Params.channel }}" data-category="{{ .Params.category }}">
   <a href="{{ .RelPermalink }}">
     <div class="story-art"><img loading="lazy" alt="" src="{{ $image.RelPermalink }}"></div>
     <div class="story-copy">
+      {{ if .Params.spotlight }}<div class="byline">{{ $ui.spotlight }}</div>{{ end }}
       {{ if eq .Params.channel "news" }}
         <div class="byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time> · {{ index $ui.category .Params.category }}</div>
       {{ end }}

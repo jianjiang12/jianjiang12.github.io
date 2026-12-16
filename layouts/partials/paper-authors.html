@@ -1,0 +1,11 @@
+{{- $pi := hugo.Data.en.author.name -}}
+{{- $names := .authors -}}
+{{- $short := and .compact (gt (len $names) 4) (in (first 3 $names) $pi) -}}
+{{- if $short }}{{ $names = first 3 $names }}{{ end -}}
+<p class="paper-authors" lang="en">
+  {{- range $i, $name := $names -}}
+    {{- if $i }}, {{ end -}}
+    <span>{{ if eq $name $pi }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end }}</span>
+  {{- end -}}
+  {{- if $short }}, et al.{{ end -}}
+</p>

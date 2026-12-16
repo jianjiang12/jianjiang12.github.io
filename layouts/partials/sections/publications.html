@@ -7,7 +7,10 @@
   {{ range first 5 (sort (sort $featured "date" "desc") "year" "desc") }}
     <article class="paper-summary" lang="en">
       <span>{{ .year }}</span>
-      <h3><a href="https://doi.org/{{ .doi }}">{{ .title }} <i data-feather="arrow-up-right" aria-hidden="true"></i></a></h3>
+      <div>
+        <h3><a href="https://doi.org/{{ .doi }}">{{ .title }} <i data-feather="arrow-up-right" aria-hidden="true"></i></a></h3>
+        {{ partial "paper-authors.html" (dict "authors" .authors "compact" true) }}
+      </div>
       <em>{{ .journal }}</em>
     </article>
   {{ end }}

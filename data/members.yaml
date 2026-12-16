@@ -8,22 +8,10 @@
       title: {en: Professor, zh-cn: 教授}
       # The PI's photo and email come from data/profile.yaml.
       bio:
-        zh-cn: 研究表界面动力学和极端环境下的材料性质，结合第一性原理计算与机器学习开展分子模拟。
-        en: I use first-principles calculations and machine learning to simulate molecular motion at interfaces and study materials under extreme conditions.
+        zh-cn: 从事表界面动力学模拟和极端环境的物性研究，开发计算化学方法，探索人工智能在化学和材料科学中的应用。
+        en: Jian Jiang studies interfacial dynamics and matter under extreme conditions, develops computational chemistry methods and applies AI to chemistry and materials science.
       author: Jian Jiang
       page: /profile
-- id: ms
-  en: MS
-  zh-cn: 硕士生
-  people:
-    - en: Jingning Qiu
-      zh-cn: 邱静宁
-    - en: Siyong Huang
-      zh-cn: 黄思咏
-- id: bs
-  en: BS
-  zh-cn: 本科生
-  people: []
 - id: phd
   en: PhD
   zh-cn: 博士生
@@ -32,6 +20,21 @@
       zh-cn: 马润林
     - en: Xuan Dou
       zh-cn: 豆璇
+      photo: avatar-ponytail.png
+- id: ms
+  en: MS
+  zh-cn: 硕士生
+  people:
+    - en: Jingning Qiu
+      zh-cn: 邱静宁
+      photo: avatar-bob.png
+    - en: Siyong Huang
+      zh-cn: 黄思咏
+      photo: avatar-long.png
+- id: bs
+  en: BS
+  zh-cn: 本科生
+  people: []
 - id: alumni
   en: Alumni
   zh-cn: 毕业成员

@@ -8,7 +8,7 @@ git status -sb
 ./site status
 ```
 
-浏览器查看[英文首页](http://127.0.0.1:1313/)和[中文首页](http://127.0.0.1:1313/zh-cn/)。保存源文件即可刷新预览。若页面打不开，检查 VS Code「端口」面板是否转发了远端 `1313`，使用面板显示的本地地址。其他连接方式见 [README](README.md)。
+浏览器查看[英文首页](http://127.0.0.1:1313/)和[中文首页](http://127.0.0.1:1313/zh-cn/)。保存源文件即可刷新预览。若页面打不开，检查 VS Code「端口」面板是否转发了远端 `1313`，使用面板显示的本地地址。其他连接方式见 [INTRO.md](INTRO.md)。
 
 按任务查阅 [增删成员与头像](#成员与头像) · [研究和新闻](#添加研究文章或新闻) · [论文清单](#维护论文清单) · [首页与资源](#首页导航资源与邮件) · [发布](#检查提交与发布) · [恢复误改](#恢复误改)。
 
@@ -16,9 +16,11 @@ git status -sb
 
 ## 成员与头像
 
-在[中文成员页](http://127.0.0.1:1313/zh-cn/members/)或[英文成员页](http://127.0.0.1:1313/members/)查看效果。[正式名单](data/members.yaml)中有五组，分别对应 `faculty` 教师、`ms` 硕士生、`bs` 本科生、`phd` 博士生和 `alumni` 毕业成员。导航栏和成员页共用这份名单。
+在[中文成员页](http://127.0.0.1:1313/zh-cn/members/)或[英文成员页](http://127.0.0.1:1313/members/)查看效果。[正式名单](data/members.yaml)按 `faculty` 教师、`phd` 博士生、`ms` 硕士生、`bs` 本科生、`alumni` 毕业成员的顺序排列。导航栏和成员页共用这份名单。
 
 每位成员可以先只填写中英文姓名。缺少照片时使用通用头像，未填写的邮箱和简介会自动隐藏。确认资料后，在相应姓名下补充 `photo`、`email` 和 `bio` 即可。预览与正式网站共用这份名单。
+
+也可以在 `photo` 中选用现成的示意头像。马尾、短发和长发分别对应 `avatar-ponytail.png`、`avatar-bob.png` 和 `avatar-long.png`。改用本人照片时，把新文件放入 [assets/images/members/](assets/images/members/)，只替换该成员的 `photo` 文件名。保留原插画供其他成员使用。
 
 ### 新成员加入
 
@@ -79,7 +81,7 @@ title: "A phase diagram for monolayer water"
 summary: "How does pressure change the arrangement of water molecules in a narrow slit?"
 channel: research
 category: research
-weight: 4
+weight: 5
 art: ice
 draft: true
 ---
@@ -99,7 +101,7 @@ title: "单层水的相图"
 summary: "在只有一层水分子厚的狭缝中，压强会怎样改变水分子的排列？"
 channel: research
 category: research
-weight: 4
+weight: 5
 art: ice
 draft: true
 ---
@@ -112,6 +114,8 @@ draft: true
 ```
 
 研究文章可省略日期。首页、研究下拉菜单和[研究列表](http://127.0.0.1:1313/zh-cn/posts/#research)按 `weight` 从小到大排列。调整顺序时，两份文件一起改。
+
+四个主要研究方向的 `weight` 为 1 至 4。另设的[纳米限域水专题](content/posts/confined-water-and-ice/)使用 `spotlight: true` 和 `weight: 100`，在首页方向卡片下方单独显示。复制专题创建普通研究方向时，去掉 `spotlight` 并调整 `weight`。
 
 ### 新闻
 
@@ -201,6 +205,7 @@ draft: true
 | DOI 与代码 | `doi` 省去 `https://doi.org/`。`repository` 填 `jianjiang12` 下的仓库名。外部代码或数据改用 `codeUrl: https://doi.org/10.5281/zenodo.17555910` 这样的完整链接。二选一，无链接可省略。 |
 | 预印本与勘误 | 同一工作只列一次。将可选的 `preprintDoi` 和 `correctionDoi` 写在期刊论文的 `doi` 下方，缩进相同，均只填 DOI。网页在该论文下显示相应链接。 |
 | 代表作 | `featured: true` 加入代表作，首页按年份和日期倒序取前五篇。改为 `false` 仍保留在完整清单中。 |
+| 作者高亮 | 中英文页面按 [英文姓名](data/en/author.yaml) 精确匹配并用蓝色粗体显示 `Jian Jiang`。[主题样式](assets/styles/override.scss) 中的 `--author-color` 分别设置浅色和深色模式下的颜色。请在 `authors` 中按论文原顺序填写纯文本姓名，勿加星号。首页在作者超过四位且江健位列前三时只列前三位和 et al.，论文页始终展示全部作者。 |
 | 删除 | 删除该条从 `- title:` 到最后一个字段的全部行，保留下一条的 `- title:`。相关的新闻如需修改，单独编辑。 |
 
 ### 标签与筛选
@@ -213,24 +218,32 @@ draft: true
 
 ## 首页、导航、资源与邮件
 
-**[打开首页](http://127.0.0.1:1313/zh-cn/)**。首次访问默认显示海蓝晴昼。点击右上角的主题图标，选择月亮切换到深蓝暮色，选择太阳回到海蓝晴昼。浏览器会记住选择。
+**[打开首页](http://127.0.0.1:1313/zh-cn/)**。新访客默认使用「按当地时间」。每天 07:00 切换到日间，19:00 切换到夜间。网页读取访客设备上的当地时间，无需定位，也不使用服务器时区。切换时，网页配色和首页背景一起更新，无需刷新。
 
-服务器预览中可以[对比四款配色](http://127.0.0.1:1313/zh-cn/palettes/)，也可以直接查看[原版珊瑚晚霞](http://127.0.0.1:1313/zh-cn/?palette=sunset)。带有 `?palette=` 的链接会固定首图配色，方便对比。去掉这个参数后，首图恢复跟随网站主题。
+点击右上角的太阳或月亮，可以选择「浅色」「深色」或「跟随系统」。浏览器会记住选择。旧版有时会自动保存「浅色」，希望自动切换的老访客可选择一次「按当地时间」。本地预览和公开网址各自保存偏好。
+
+要调整时段，请修改 [hugo.yaml](hugo.yaml) 中的 `params.features.theme.services`。用 24 小时制整数填写 `dayStart` 和 `nightStart`，满足 `0 ≤ dayStart < nightStart ≤ 23`。页面和下拉菜单会一起更新。`default: auto` 表示按当地时间。
+
+服务器预览中可以[对比昼夜背景和历次配色](http://127.0.0.1:1313/zh-cn/palettes/)，也可以直接查看[原版珊瑚晚霞](http://127.0.0.1:1313/zh-cn/?palette=sunset)。带有 `?palette=` 的链接会固定首图配色，方便对比。去掉这个参数后，首图恢复跟随网站主题。
 
 在 [hugo.yaml](hugo.yaml) 的 `params` 下设置浅色模式的 `background` 和深色模式的 `darkBackground`。正式构建只包含这两种背景。标题、按钮和手机端背景色随之调整，水分子与氢键的图层保持不变。
 
 | 配色 | 背景文件路径 |
 | --- | --- |
+| 榕荫远眺（日间默认） | `images/site/xiamen-coast-shore.png` |
+| 榕荫远眺（夜间默认） | `images/site/xiamen-dusk-shore.png` |
+| 嘉庚广场（日间） | `images/site/xiamen-coast-jiageng.png` |
+| 嘉庚广场（夜间） | `images/site/xiamen-dusk-jiageng.png` |
 | 珊瑚晚霞（原版） | `images/site/xiamen-interface.png` |
-| 海蓝晴昼（默认） | `images/site/xiamen-coast.png` |
+| 海蓝晴昼（旧版） | `images/site/xiamen-coast.png` |
 | 松绿暖金 | `images/site/xiamen-amber.png` |
-| 深蓝暮色（深色模式） | `images/site/xiamen-dusk.png` |
+| 深蓝暮色（旧版） | `images/site/xiamen-dusk.png` |
 
 下表中的 `<语言>` 代表 `en` 和 `zh-cn`。改动文案时请同时检查两种语言。
 
 | 想修改的内容 | 文件和字段 |
 | --- | --- |
-| 首页 | [hugo.yaml](hugo.yaml) 的 `params.groupName` 为站名，`params.headline` 存两行英文主标题。[中文配置](data/zh-cn/site.yaml) 的 `focus` 为“表界面动力学模拟”。英文版省略这个字段即可只显示主标题。[校园背景](assets/images/site/xiamen-coast.png)与[水分子及氢键](assets/images/site/water-network.svg)是两个独立图层，换背景时请保持 1944 × 809 的宽高比例及相近的岸线位置。 |
+| 首页 | [hugo.yaml](hugo.yaml) 的 `params.groupName` 为站名，`params.headline` 存两行英文主标题。[中文配置](data/zh-cn/site.yaml) 的 `focus` 为“表界面动力学模拟”。英文版省略这个字段即可只显示主标题。[校园背景](assets/images/site/xiamen-coast-shore.png)与[水分子及氢键](assets/images/site/water-network.svg)是两个独立图层，换背景时请保持约 2.4∶1 的宽高比例及相近的岸线位置。 |
 | 导航 | `data/<语言>/site.yaml` 控制菜单文字和新闻分类名，`sections/*.yaml` 的 `section.weight` 控制首页栏目顺序。导航链接及顺序在 [navbar.html](layouts/partials/navigators/navbar.html)。 |
 | 资源 | [data/resources.yaml](data/resources.yaml) 中按外部资源的格式增删 `links`。留空写 `links: []`，资源页会显示邮件咨询。内部资源只能填写可公开的入口，权限由目标服务管理。 |
 | 邮件与招募 | [data/profile.yaml](data/profile.yaml) 的 `email` 是收件地址。`data/<语言>/sections/join.yaml` 中 `subject` 和 `body` 分别是邮件主题与正文。保留 `body: \|-` 下的缩进。按钮会打开访客的邮件应用。招募详情改 [content/join/](content/join/)。 |

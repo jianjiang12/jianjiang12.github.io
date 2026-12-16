@@ -1,0 +1,20 @@
+{{ $ui := (index hugo.Data site.Language.Lang).site }}
+{{ $theme := site.Params.features.theme.services }}
+{{ $icons := dict "auto" "clock" "light" "sun" "dark" "moon" "system" "monitor" }}
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="themeSelector" aria-label="{{ $ui.theme }}"
+          title="{{ $ui.theme }}" data-bs-toggle="dropdown" aria-controls="themeMenu" aria-expanded="false">
+    <i data-feather="sun"></i><i data-feather="moon"></i>
+  </button>
+  <div id="themeMenu" class="dropdown-menu dropdown-menu-end" aria-labelledby="themeSelector">
+    {{ range slice "auto" "light" "dark" "system" }}
+      <button type="button" class="dropdown-item" data-scheme="{{ . }}">
+        <i data-feather="{{ index $icons . }}"></i>
+        <span>{{ index $ui.themes . }}
+          {{ if eq . "auto" }}<small>{{ index $ui.themes "dark" }} {{ printf "%02d:00 – %02d:00" $theme.nightStart $theme.dayStart }}</small>{{ end }}
+        </span>
+        <i data-feather="check"></i>
+      </button>
+    {{ end }}
+  </div>
+</li>

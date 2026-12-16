@@ -1,12 +1,12 @@
 ---
-title: Homepage palettes
+title: Furong Lake by day and night
 type: palettes
 layout: palettes
 draft: true
 build:
   list: never
-current: Default
-night: Dark mode
+current: Day default
+night: Night default
 ---
 
-Select a scene to preview the homepage. The default palette stays the same.
+Select a scene to preview it. Return to the homepage to resume your preferred theme.

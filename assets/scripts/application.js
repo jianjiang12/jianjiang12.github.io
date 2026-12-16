@@ -1,6 +1,5 @@
 import 'bootstrap/js/dist/dropdown'
 import feather from 'feather-icons'
-import './features/theme'
 import './publications'
 
 feather.replace({ 'aria-hidden': 'true' })
@@ -60,11 +59,6 @@ document.addEventListener('keydown', event => {
   }
 })
 desktop.addEventListener('change', closeNavigation)
-const themeSelector = document.getElementById('themeSelector')
-if (themeSelector) themeSelector.setAttribute('aria-label', navbar.querySelector('.lab-tools').dataset.themeLabel)
-document.querySelectorAll('#themeMenu [data-scheme]').forEach(link => {
-  link.addEventListener('click', event => event.preventDefault())
-})
 
 function syncSection () {
   const archive = document.querySelector('[data-archive]')

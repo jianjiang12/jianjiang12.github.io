@@ -10,8 +10,9 @@
     const hero = document.getElementById('home')
     const image = hero.querySelector('.panorama')
     function show(scene) {
-      if (hero.dataset.palette === scene.id) return
-      hero.dataset.palette = scene.id
+      if (hero.dataset.view === scene.id) return
+      hero.dataset.view = scene.id
+      hero.dataset.palette = scene.tone
       image.srcset = scene.srcset
       image.src = scene.src
     }

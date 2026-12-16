@@ -35,11 +35,27 @@ nav.lab-nav {
   .lab-tools::before { content: ""; width: 1px; height: 1.25rem; background: var(--rule); }
   .lab-tools .nav-link { padding: .4rem 0; display: flex; gap: .4rem; align-items: center; }
   .menu-switch { display: none; }
-  #themeSelector::after { display: none; }
+  #themeSelector {
+    padding: .5rem .2rem;
+    .feather { width: 1.25rem; height: 1.25rem; }
+    &::after, .feather-moon { display: none; }
+  }
+  html[data-theme="dark"] & #themeSelector {
+    .feather-moon { display: inline; }
+    .feather-sun { display: none; }
+  }
   #themeMenu {
-    background: var(--paper); border-color: var(--rule); min-width: 3.1rem; padding: 4px;
-    a { padding: .55rem; justify-content: center; }
-    a:hover { background: var(--tint); }
+    background: var(--paper); border: 1px solid var(--rule); padding: .4rem; border-radius: .7rem;
+    box-shadow: 0 12px 32px rgba(25,45,61,.12);
+    button {
+      display: flex; gap: .75rem; align-items: center; padding: .65rem .8rem;
+      border-radius: .4rem; font-size: .94rem;
+      &:hover, &:focus-visible { background: var(--tint); }
+      &[aria-pressed=true] { color: var(--accent); }
+      .feather-check { margin-left: auto; visibility: hidden; }
+      &[aria-pressed=true] .feather-check { visibility: visible; }
+    }
+    small { color: var(--muted); display: block; font-weight: 500; margin-top: .15rem; }
   }
 }
 @media (min-width: 1100px) and (max-width: 1230px) {

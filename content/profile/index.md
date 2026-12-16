@@ -1,12 +1,10 @@
 ---
 title: Jian Jiang
 layout: profile
-description: Jian Jiang is a professor at Xiamen University studying molecular dynamics at interfaces, materials under extreme conditions and machine learning for molecular simulation.
-supervision: Master’s and PhD supervisor
+description: Jian Jiang is a professor at Xiamen University studying interfacial dynamics, matter under extreme conditions, computational chemistry methods and AI for chemistry and materials science.
+supervision: PhD and master’s supervisor
 history: Education and appointments
-papers: View my publications
+papers: View publications
 ---
 
-Can water freeze at room temperature when it is only a few molecules thick? I use first-principles calculations and molecular dynamics simulations to follow changes in the hydrogen bond network and study how interfaces and pressure affect the phases of water.
-
-I also study how protons move through ice and how molecular hydrogen ions split as they pass through a single layer of carbon. I train machine learning models on first-principles data to follow atomic motion over longer timescales.
+Jian Jiang studies dynamics at solid–liquid, solid–gas and gas–liquid interfaces and the properties of matter under extreme conditions. His interests include hydrogen transfer and nuclear quantum effects. He develops computational chemistry methods and explores applications of AI in computational chemistry, molecular simulations and materials science.

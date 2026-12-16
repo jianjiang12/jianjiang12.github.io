@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1944" height="809" viewBox="0 0 1944 809">
   <title>Water at a carbon interface</title>
-  <desc>Three molecules in an open chain, one hydrogen-bonded pair, and three dispersed molecules. Dashes connect donor hydrogen atoms to neighboring oxygen atoms.</desc>
+  <desc>Three molecules in an open chain, two hydrogen-bonded pairs, and two dispersed molecules. Dots connect donor hydrogen atoms to neighboring oxygen atoms.</desc>
   <defs>
     <radialGradient id="red" cx=".33" cy=".18" r=".86">
       <stop stop-color="#ffb261"/><stop offset=".24" stop-color="#ff5031"/>
@@ -20,7 +20,7 @@
       <stop stop-color="#0d151c" stop-opacity=".62"/><stop offset="1" stop-color="#08191b" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="reflection" x2="0" y2="1">
-      <stop stop-color="#700e0a" stop-opacity=".8"/><stop offset="1" stop-color="#fb4a11" stop-opacity="0"/>
+      <stop stop-color="#d33b26" stop-opacity=".56"/><stop offset="1" stop-color="#fc573b" stop-opacity="0"/>
     </linearGradient>
     <g id="O">
       <circle r="30" fill="url(#red)" stroke="url(#rim)" stroke-width="2.4"/>
@@ -36,70 +36,79 @@
       <circle cx="10" cy="3" r="1.5" fill="#fff6cc"/>
     </g>
     <g id="pool">
-      <path fill="url(#reflection)" d="M-18 0 Q-31 7 -22 9 L-33 15 -24 17 -27 32 28 36 24 19 32 16 24 12 28 9 17 0Z"/>
-      <ellipse rx="56" ry="13" fill="url(#shade)"/>
-      <ellipse rx="51" ry="9" stroke="#ffda90" stroke-width="1.8" opacity=".8" fill="none"/>
-      <path d="M-37 12 C-103 4 -56 -15 18 -13 M62 -3 Q85 10 -6 15" fill="none" stroke="#fff4be" stroke-width="1.8" opacity=".7"/>
+      <ellipse rx="51" ry="12" fill="url(#shade)"/>
+      <path fill="url(#reflection)" d="M-20 0Q-26 4-18 5L-30 8H23L16 6L22 1ZM-15 10L-26 14H17L26 10ZM-20 17L-9 21L-22 25H12L24 18ZM-13 27L-3 34L19 28Z"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M-42 2Q-45 7-9 8M-3 8Q45 8 45 0Q45-4 27-6M-30-5Q-45-3-42 2" stroke="#c7f1fa" stroke-width="1.6" opacity=".68"/>
+        <path d="M-24 12C-66 9-78-6-30-11M63-2Q78 7 30 12" stroke="#fff2c6" stroke-width="1.4" opacity=".57"/>
+      </g>
     </g>
     <!-- Local coordinates: O–H = 38, O···O = 114. Only the exposed H···O gap is dotted. -->
     <g id="bond" stroke-linecap="round" stroke-dasharray=".1 8">
-      <path d="M61 0H79" stroke="#183f4b" stroke-width="7.6" opacity=".78"/>
-      <path d="M61 0H79" stroke="#fff8cb" stroke-width="5.1"/>
+      <path d="M61 0H79" stroke="#183f4b" stroke-width="7.3" opacity=".75"/>
+      <path d="M61 0H79" stroke="#fff8cb" stroke-width="5.4"/>
     </g>
   </defs>
-  <!-- Rotate each O–H vector about O, then undo the rotation for consistent lighting.
-       Every pair of O–H vectors differs by 104.5 degrees. -->
-  <g transform="translate(1310 626) scale(.51)">
-    <use href="#pool" y="40"/>
-    <use href="#H" transform="rotate(36) translate(38) rotate(-36)"/>
-    <use href="#O"/>
-    <use href="#H" transform="rotate(140.5) translate(38) rotate(-140.5)"/>
-  </g>
-  <g transform="translate(1777 607) scale(.45)">
+  <!-- Keep the molecules of each chain in one coordinate system so the
+       whole group can move or scale without breaking its hydrogen bonds.
+       Each H is rotated back after placement to keep the lighting fixed. -->
+  <g id="far-water" transform="translate(1493 595) scale(.45)">
     <use href="#pool" y="31"/>
-    <use href="#H" transform="rotate(-20) translate(38) rotate(20)"/>
+    <use href="#H" transform="rotate(-14) translate(38) rotate(14)"/>
     <use href="#O"/>
-    <use href="#H" transform="rotate(-124.5) translate(38) rotate(124.5)"/>
+    <use href="#H" transform="rotate(-118.5) translate(38) rotate(118.5)"/>
   </g>
-  <g transform="translate(1648 647) scale(.65)">
-    <use href="#pool" y="44"/>
+  <g id="left-pair" transform="translate(1075 645) scale(.63)">
+    <g transform="translate(-101.57 -51.75)">
+      <use href="#pool" y="31"/>
+      <use href="#H" transform="rotate(162) translate(38) rotate(-162)"/>
+      <use href="#O"/>
+      <use href="#H" transform="rotate(-93.5) translate(38) rotate(93.5)"/>
+    </g>
+    <use href="#pool" y="49"/>
+    <use href="#bond" transform="rotate(-153)"/>
     <use href="#O"/>
-    <use href="#H" transform="rotate(122) translate(38) rotate(-122)"/>
-    <use href="#H" transform="rotate(226.5) translate(38) rotate(-226.5)"/>
+    <use href="#H" transform="rotate(-153) translate(38) rotate(153)"/>
+    <use href="#H" transform="rotate(102.5) translate(38) rotate(-102.5)"/>
   </g>
-  <!-- The smaller pair donates from right to left. -->
-  <g transform="translate(1420 659) scale(.7)">
+  <g id="right-pair" transform="translate(1605 702) scale(.8)">
+    <g transform="translate(79.19 -82)">
+      <use href="#pool" y="36"/>
+      <use href="#H" transform="rotate(37) translate(38) rotate(-37)"/>
+      <use href="#O"/>
+      <use href="#H" transform="rotate(-67.5) translate(38) rotate(67.5)"/>
+    </g>
     <use href="#pool" y="31"/>
-    <use href="#H" transform="rotate(-97) translate(38) rotate(97)"/>
+    <use href="#bond" transform="rotate(-46)"/>
+    <use href="#H" transform="rotate(-150.5) translate(38) rotate(150.5)"/>
     <use href="#O"/>
-    <use href="#H" transform="rotate(-201.5) translate(38) rotate(201.5)"/>
+    <use href="#H" transform="rotate(-46) translate(38) rotate(46)"/>
   </g>
-  <g transform="translate(1495.45 633.02) scale(.7)">
-    <use href="#pool" y="46"/>
-    <use href="#bond" transform="rotate(161)"/>
-    <use href="#O"/>
-    <use href="#H" transform="rotate(161) translate(38) rotate(-161)"/>
-    <use href="#H" transform="rotate(56.5) translate(38) rotate(-56.5)"/>
-  </g>
-  <!-- A bent chain. The centre water accepts from the left and donates to the right. -->
-  <g transform="translate(1073 661)">
-    <use href="#pool" y="35"/>
-    <use href="#bond" transform="rotate(30)"/>
-    <use href="#H" transform="rotate(-74.5) translate(38) rotate(74.5)"/>
-    <use href="#O"/>
-    <use href="#H" transform="rotate(30) translate(38) rotate(-30)"/>
-  </g>
-  <g transform="translate(972.34 714.52)">
+  <g id="near-water" transform="translate(900 699) scale(.79)">
     <use href="#pool" y="31"/>
-    <use href="#bond" transform="rotate(-28)"/>
-    <use href="#H" transform="rotate(-132.5) translate(38) rotate(132.5)"/>
+    <use href="#H" transform="rotate(-119) translate(38) rotate(119)"/>
     <use href="#O"/>
-    <use href="#H" transform="rotate(-28) translate(38) rotate(28)"/>
+    <use href="#H" transform="rotate(-14.5) translate(38) rotate(14.5)"/>
   </g>
-  <g transform="translate(1171.73 718)">
-    <use href="#pool" y="47"/>
-    <use href="#H" transform="rotate(-45) translate(38) rotate(45)"/>
+  <!-- The middle molecule accepts from the left and donates to the right. -->
+  <g id="trimer" transform="translate(1198 688)">
+    <g transform="translate(102.46 -49.97)">
+      <use href="#pool" y="39"/>
+      <use href="#bond" transform="rotate(39)"/>
+      <use href="#H" transform="rotate(-65.5) translate(38) rotate(65.5)"/>
+      <use href="#O"/>
+      <use href="#H" transform="rotate(39) translate(38) rotate(-39)"/>
+    </g>
+    <use href="#pool" y="31"/>
+    <use href="#bond" transform="rotate(-26)"/>
+    <use href="#H" transform="rotate(-130.5) translate(38) rotate(130.5)"/>
     <use href="#O"/>
-    <use href="#H" transform="rotate(59.5) translate(38) rotate(-59.5)"/>
+    <use href="#H" transform="rotate(-26) translate(38) rotate(26)"/>
+    <g transform="translate(191.06 21.77)">
+      <use href="#pool" y="43"/>
+      <use href="#O"/>
+      <use href="#H" transform="rotate(-55) translate(38) rotate(55)"/>
+      <use href="#H" transform="rotate(49.5) translate(38) rotate(-49.5)"/>
+    </g>
   </g>
 </svg>

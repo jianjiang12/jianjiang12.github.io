@@ -2,11 +2,7 @@
 {{ with .paper }}
   <article class="paper-row" data-featured="{{ .featured | default false }}" data-journal="{{ .journal }}">
     <h3 lang="en"><a href="https://doi.org/{{ .doi }}">{{ .title }} <i data-feather="arrow-up-right" aria-hidden="true"></i></a></h3>
-    <p class="paper-authors" lang="en">
-      {{- range $i, $name := .authors -}}
-        {{- if $i }}, {{ end -}}<span>{{ $name }}</span>
-      {{- end -}}
-    </p>
+    {{ partial "paper-authors.html" (dict "authors" .authors "compact" false) }}
     <div class="paper-citation">
       <span lang="en"><em>{{ .journal }}</em> {{ .citation }}</span>
       <span>{{ $labels.published }} <time datetime="{{ .date }}">{{ time.Format $labels.dateFormat .date }}</time></span>

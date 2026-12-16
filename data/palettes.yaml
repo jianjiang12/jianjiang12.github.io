@@ -1,3 +1,27 @@
+- id: shore
+  tone: coast
+  image: images/site/xiamen-coast-shore.png
+  en: Beneath the banyan · Day
+  zh-cn: 榕荫远眺 · 日间
+  swatches: ["#bae0ff", "#5eadae", "#26516e"]
+- id: shore-night
+  tone: dusk
+  image: images/site/xiamen-dusk-shore.png
+  en: Beneath the banyan · Night
+  zh-cn: 榕荫远眺 · 夜间
+  swatches: ["#0b2f56", "#297889", "#f6d292"]
+- id: jiageng
+  tone: coast
+  image: images/site/xiamen-coast-jiageng.png
+  en: Jiageng Plaza · Day
+  zh-cn: 嘉庚广场 · 日间
+  swatches: ["#9fd6ff", "#398ac3", "#d58b58"]
+- id: jiageng-night
+  tone: dusk
+  image: images/site/xiamen-dusk-jiageng.png
+  en: Jiageng Plaza · Night
+  zh-cn: 嘉庚广场 · 夜间
+  swatches: ["#08234a", "#104885", "#eba654"]
 - id: sunset
   image: images/site/xiamen-interface.png
   en: Coral sunset

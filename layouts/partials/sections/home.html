@@ -1,6 +1,6 @@
 {{ $ui := (index hugo.Data site.Language.Lang).site }}
 {{ $bg := partialCached "helpers/panorama.html" site.Params.background site.Params.background }}
-<header id="home" class="lab-hero" data-palette="{{ $bg.id }}">
+<header id="home" class="lab-hero" data-palette="{{ $bg.tone }}" data-view="{{ $bg.id }}">
   <img class="panorama" src="{{ $bg.src }}" srcset="{{ $bg.srcset }}" sizes="(max-width: 720px) 175vw, 100vw" alt="" fetchpriority="high">
   {{ partial "hero-palette.html" $bg }}
   {{ with resources.Get "images/site/water-network.svg" | fingerprint }}

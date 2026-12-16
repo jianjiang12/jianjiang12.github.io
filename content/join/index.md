@@ -3,16 +3,20 @@ title: Join us
 layout: join
 ---
 
-We welcome inquiries from students and researchers interested in molecular simulations at Xiamen University. Please contact us to confirm current openings and timing.
+Our [research]({{< relref "/#research" >}}) spans surface and interface dynamics, matter under extreme conditions, computational chemistry methods and AI for chemistry and materials science. If you share these interests, we invite you to contact Professor Jian Jiang.
 
-## Graduate research
+## PhD and master’s students
 
-Prospective MS and PhD students can describe a question about confined water or interfaces they would like to explore. Include your background in chemistry, physics, materials science or computation, along with your intended entry year.
+We welcome students from a range of fields, including chemistry, physics, materials science and computational science. To ask about openings and application dates, please include your intended degree, year of entry, academic background and research interests.
 
 ## Undergraduate projects
 
-If you would like to try molecular simulation or data analysis, tell us about a course or project you enjoyed and the time you can commit each week.
+Undergraduates can use molecular simulation and data analysis to explore interfacial reactions, hydrogen transfer or the structure of materials. Please tell us about any relevant coursework or projects and how much time you can devote each week.
 
-## Postdoctoral research and collaboration
+## Postdoctoral research
 
-Send a short description of your proposed research and how it connects to the group. A CV and links to relevant papers or code will help us discuss potential projects.
+If you are interested in postdoctoral research, please outline your previous work, the question you would like to pursue and how you would approach it. You are welcome to include a CV and links to selected papers or code.
+
+## Research collaborations
+
+We welcome ideas for joint projects. Our [publications]({{< relref "/publications" >}}) include links to papers and publicly available simulation code.

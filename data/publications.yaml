@@ -75,7 +75,7 @@
   journal: Nature Communications
   year: 2025
   date: "2025-10-01"
-  featured: true
+  featured: false
   tags: [water, materials]
   citation: "16, 8762"
   doi: 10.1038/s41467-025-63833-0
@@ -372,7 +372,7 @@
   journal: Journal of the American Chemical Society
   year: 2021
   date: "2021-05-19"
-  featured: false
+  featured: true
   tags: [confinement, water, phase, first-principles]
   citation: "143, 8177–8183"
   doi: 10.1021/jacs.1c03243

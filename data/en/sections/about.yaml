@@ -4,8 +4,8 @@ section:
   weight: 3
   enable: true
   showOnNavbar: true
-intro: How does water freeze when it is only a few molecules thick?
-summary: I study how water molecules arrange themselves and how protons move when surfaces confine water to a thin layer. I use first-principles calculations and molecular dynamics to connect these microscopic motions to the phases we observe in experiments.
+intro: Jian Jiang studies dynamics at solid–liquid, solid–gas and gas–liquid interfaces and the properties of matter under extreme conditions. His interests include hydrogen transfer and nuclear quantum effects.
+summary: He develops computational chemistry methods and applies AI to chemistry, molecular simulations and materials science.
 history:
   - years: 2026–present
     institution: Xiamen University

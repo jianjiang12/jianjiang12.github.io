@@ -1,4 +1,4 @@
-description: The Jiang Group at Xiamen University uses molecular simulations and machine learning to study phase transitions and ion transport at surfaces and interfaces.
+description: The Jiang Group at Xiamen University studies surface and interface dynamics and matter under extreme conditions, develops computational chemistry methods, and applies AI to chemistry, molecular simulations and materials science.
 university: Xiamen University
 explore: Explore research
 about: About the PI
@@ -9,6 +9,7 @@ publications: Publications
 resources: Resources
 join: Join us
 allResearch: Research posts
+spotlight: Research spotlight
 allNews: All news
 allMembers: All members
 allResources: All resources
@@ -22,4 +23,9 @@ category:
 menu: Menu
 notFound: Page not found
 theme: Choose a color theme
+themes:
+  auto: Local time
+  light: Light
+  dark: Dark
+  system: Use system setting
 back: Back to top

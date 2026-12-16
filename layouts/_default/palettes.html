@@ -25,7 +25,7 @@
     {{ range hugo.Data.palettes }}
       {{ $bg := partialCached "helpers/panorama.html" .image .image }}
       <a href="{{ site.Home.RelPermalink }}?palette={{ .id }}">
-        <div class="palette-scene" data-palette="{{ .id }}" aria-hidden="true">
+        <div class="palette-scene" data-palette="{{ $bg.tone }}" aria-hidden="true">
           <img src="{{ $bg.small }}" alt="">
           <img src="{{ $network.RelPermalink }}" alt="">
           <b lang="en">{{ index site.Params.headline 0 }}<br>{{ index site.Params.headline 1 }}</b>

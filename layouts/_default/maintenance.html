@@ -2,7 +2,7 @@
   {{ if hugo.IsDevelopment }}
     {{ $guide := os.ReadFile "MAINTENANCE.md" | replaceRE "^#[^\\n]*\\n" "" }}
     {{/* Source paths live in the repository, outside the served site. */}}
-    {{ $guide = replaceRE `\[([^\]]+)\]\(((?:data/|assets/|layouts/|content/|config/)[^)]*|README.md|hugo.yaml)\)` "`$2`" $guide }}
+    {{ $guide = replaceRE `\[([^\]]+)\]\(((?:data/|assets/|layouts/|content/|config/)[^)]*|INTRO\.md|hugo\.yaml)\)` "`$2`" $guide }}
     <article class="maintenance-guide">{{ .RenderString (dict "display" "block") $guide }}</article>
     <script>
       if (navigator.clipboard) {

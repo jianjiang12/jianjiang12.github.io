@@ -41,6 +41,16 @@ body.article-page.kind-page .wrapper {
   #scroll-to-top { display: none; }
   .article-steps { display: flex; gap: 1.25rem; justify-content: space-between; font-size: .92rem; }
   .article-steps a { color: var(--accent); }
+
+  // Leave room for the pressure arrows at both edges of the research artwork.
+  &:not(:has(> .toc-section)) {
+    .content-section .content .read-area .hero-area { aspect-ratio: 2.13; }
+    @media (min-width: 1025px) {
+      width: 87%; max-width: 1160px; gap: 5%;
+      .article-nav { flex-basis: 23%; }
+      .content-section { max-width: 72%; }
+    }
+  }
 }
 @media(max-width: 1024px) {
   body.article-page.kind-page .wrapper {
