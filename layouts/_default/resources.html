@@ -1,0 +1,20 @@
+{{ define "content" }}
+{{ $lang := site.Language.Lang }}
+{{ $label := (index hugo.Data $lang).sections.resources.inquiry }}
+{{ range hugo.Data.resources }}
+  <section class="directory-row" id="{{ .id }}">
+    <h2><i data-feather="{{ .icon }}"></i> {{ index . $lang }}</h2>
+    <div>
+      <p>{{ index .description $lang }}</p>
+      <div class="lab-actions">
+        {{ range .links }}
+          <a class="text-link" href="{{ .url }}">{{ .name }} <i data-feather="arrow-up-right"></i></a>
+        {{ else }}
+          {{ $query := replace (querify "subject" (printf "%s · %s · %s" site.Params.groupName (index . $lang) $label)) "+" "%20" }}
+          <a class="text-link" href="{{ printf "mailto:%s?%s" hugo.Data.profile.email $query | safeURL }}"><i data-feather="mail"></i> {{ $label }} · {{ index . $lang }}</a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,39 @@
+{{ $post := and .IsPage (eq .Section "posts") }}
+{{ $ui := (index hugo.Data site.Language.Lang).site }}
+{{ $title := cond (eq .Kind "404") $ui.notFound .Title }}
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <title>{{ $title }}{{ if not .IsHome }} · {{ site.Params.groupName }}{{ end }}</title>
+  <meta name="description" content="{{ or .Description (.Summary | plainify) $ui.description }}">
+  {{ partial "header.html" . }}
+  {{ partial "opengraph.html" . }}
+  {{ with resources.Get "scripts/core/theme-scheme.js" }}<script>{{ .Content | safeJS }}</script>{{ end }}
+</head>
+<body id="page-start" class="type-{{ .Type }} kind-{{ .Kind }}{{ if $post }} article-page{{ end }}">
+  {{ partial "navigators/navbar.html" . }}
+  {{ if .IsHome }}
+    <main>
+  {{ else if $post }}
+    {{/* The content block and the table of contents come from Toha's original single-post template. */}}
+    <main class="container wrapper">
+      <aside class="article-nav">
+        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+        <a class="text-link" href="{{ (site.GetPage "/posts").RelPermalink }}#{{ .Params.channel }}"><i data-feather="arrow-left"></i> {{ index $ui .Params.channel }}</a>
+        {{ $siblings := where site.RegularPages "Params.channel" .Params.channel }}
+        {{ if eq .Params.channel "news" }}{{ $siblings = $siblings.ByDate.Reverse }}{{ end }}
+        {{ range $siblings }}
+          <a {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }} href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ end }}
+      </aside>
+  {{ else }}
+    <main class="container lab-page">
+      {{ if ne .Layout "profile" }}<h1>{{ $title }}</h1>{{ end }}
+  {{ end }}
+      {{ block "content" . }}{{ end }}
+      {{ if $post }}{{ block "toc" . }}{{ end }}{{ end }}
+    </main>
+  {{ partial "academic-footer.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>

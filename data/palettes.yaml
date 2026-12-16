@@ -1,0 +1,20 @@
+- id: sunset
+  image: images/site/xiamen-interface.png
+  en: Coral sunset
+  zh-cn: 珊瑚晚霞
+  swatches: ["#ffc3ad", "#f68768", "#208b93"]
+- id: coast
+  image: images/site/xiamen-coast.png
+  en: Coastal daylight
+  zh-cn: 海蓝晴昼
+  swatches: ["#c6e7f5", "#438cbb", "#113957"]
+- id: amber
+  image: images/site/xiamen-amber.png
+  en: Pine and amber
+  zh-cn: 松绿暖金
+  swatches: ["#fff2d1", "#d3a559", "#18453b"]
+- id: dusk
+  image: images/site/xiamen-dusk.png
+  en: Blue hour
+  zh-cn: 深蓝暮色
+  swatches: ["#173656", "#357598", "#ffc979"]

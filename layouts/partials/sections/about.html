@@ -1,0 +1,14 @@
+{{ $author := (index hugo.Data site.Language.Lang).author }}
+<section id="about" class="container academic bio">
+  <div>
+    <p class="eyebrow">{{ .section.name }}</p>
+    <h2>{{ $author.name }} <small>{{ $author.alternateName }}</small></h2>
+    <p class="position">{{ $author.role }} · {{ $author.college }}</p>
+    <p>{{ .intro }} {{ .summary }}</p>
+    <div class="lab-actions">
+      <a class="text-link" href="{{ (site.GetPage "/profile").RelPermalink }}">{{ $author.profileLink }} <i data-feather="arrow-right"></i></a>
+      <a class="text-link" href="mailto:{{ hugo.Data.profile.email }}"><i data-feather="mail"></i> {{ hugo.Data.profile.email }}</a>
+    </div>
+  </div>
+  {{ partial "history.html" .history }}
+</section>

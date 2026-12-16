@@ -1,0 +1,15 @@
+{{ $ui := (index hugo.Data site.Language.Lang).site }}
+{{ $author := (index hugo.Data site.Language.Lang).author }}
+<footer class="credits">
+  <div class="container">
+    <div><b>© {{ now.Year }} {{ site.Params.groupName }}</b><span>{{ $author.address }}</span></div>
+    <a href="mailto:{{ hugo.Data.profile.email }}"><i data-feather="mail"></i> {{ hugo.Data.profile.email }}</a>
+    <a href="https://github.com/{{ hugo.Data.profile.github }}"><i data-feather="github"></i> GitHub</a>
+    {{ if hugo.IsDevelopment }}
+      {{ with (index (where hugo.Sites "Language.Lang" "zh-cn") 0).GetPage "/maintenance" }}
+        <a href="{{ .RelPermalink }}" lang="zh-CN"><i data-feather="book-open"></i> 维护手册</a>
+      {{ end }}
+    {{ end }}
+    <a href="{{ if .IsHome }}#home{{ else }}#page-start{{ end }}">{{ $ui.back }} <i data-feather="arrow-up"></i></a>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+{{ $ui := (index hugo.Data site.Language.Lang).site }}
+{{ $resources := (site.GetPage "/resources").RelPermalink }}
+<section id="resources" class="container academic">
+  <div class="lab-heading">
+    <h2>{{ .section.name }}</h2>
+    <a class="text-link" href="{{ $resources }}">{{ $ui.allResources }} <i data-feather="arrow-right"></i></a>
+  </div>
+  <div class="resource-cards">
+    {{ range hugo.Data.resources }}
+      <a href="{{ $resources }}#{{ .id }}">
+        <i data-feather="{{ .icon }}"></i>
+        <span>{{ index . site.Language.Lang }}</span>
+        <i data-feather="arrow-up-right"></i>
+      </a>
+    {{ end }}
+  </div>
+</section>

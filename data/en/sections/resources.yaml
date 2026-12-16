@@ -1,0 +1,2 @@
+section: {id: resources, name: Resources, enable: true, weight: 5}
+inquiry: Request information

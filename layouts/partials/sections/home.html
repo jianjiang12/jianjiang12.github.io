@@ -1,0 +1,18 @@
+{{ $ui := (index hugo.Data site.Language.Lang).site }}
+{{ $bg := partialCached "helpers/panorama.html" site.Params.background site.Params.background }}
+<header id="home" class="lab-hero" data-palette="{{ $bg.id }}">
+  <img class="panorama" src="{{ $bg.src }}" srcset="{{ $bg.srcset }}" sizes="(max-width: 720px) 175vw, 100vw" alt="" fetchpriority="high">
+  {{ partial "hero-palette.html" $bg }}
+  {{ with resources.Get "images/site/water-network.svg" | fingerprint }}
+    <img class="panorama water-network" src="{{ .RelPermalink }}" alt="" aria-hidden="true">
+  {{ end }}
+  <div class="container">
+    <p class="eyebrow">{{ $ui.university }}</p>
+    <h1 lang="en">{{ index site.Params.headline 0 }}<br>{{ index site.Params.headline 1 }}</h1>
+    {{ with $ui.focus }}<p class="research-focus">{{ . }}</p>{{ end }}
+    <div class="lab-actions">
+      <a href="#research" class="main-action">{{ $ui.explore }} <i data-feather="arrow-down"></i></a>
+      <a href="{{ (site.GetPage "/join").RelPermalink }}">{{ $ui.join }} <i data-feather="arrow-up-right"></i></a>
+    </div>
+  </div>
+</header>

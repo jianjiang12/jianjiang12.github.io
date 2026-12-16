@@ -1,0 +1,19 @@
+{{/* Use Toha's hero convention, or the article's shared art for both languages. */}}
+{{ $context := . }}
+{{ $width := "" }}
+{{ if reflect.IsMap . }}
+  {{ $context = .context }}
+  {{ $width = .width }}
+{{ end }}
+{{ $asset := $context.Resources.GetMatch "hero.*" }}
+{{ with $context.Params.hero }}
+  {{ $asset = or ($context.Resources.Get .) (resources.Get .) }}
+{{ end }}
+{{ with $context.Params.art }}
+  {{ $asset = resources.GetMatch (printf "images/posts/%s.*" .) }}
+{{ end }}
+{{ if not $asset }}{{ $asset = resources.Get site.Params.background }}{{ end }}
+{{ if and $width (ne $asset.MediaType.SubType "svg") }}
+  {{ $asset = $asset.Resize (printf "%s webp q86" $width) }}
+{{ end }}
+{{ return $asset }}

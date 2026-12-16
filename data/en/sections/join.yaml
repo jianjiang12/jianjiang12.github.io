@@ -1,0 +1,13 @@
+section: {id: join, name: Join us, enable: true, weight: 6}
+summary: Interested in water, interfaces or molecular simulation? Tell us what you would like to investigate and when you could join.
+details: Opportunities
+inquiry: Email the group
+subject: Research opportunities in the Jiang Group
+body: |-
+  Dear Professor Jiang,
+
+  I would like to ask about joining the Jiang Group.
+  Name and current institution:
+  Position of interest:
+  Research interests and experience:
+  Preferred start date:

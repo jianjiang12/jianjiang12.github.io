@@ -1,0 +1,11 @@
+{{ define "content" }}
+{{ $info := (index hugo.Data site.Language.Lang).sections.join }}
+<div class="recruit">
+  <article>{{ .Content }}</article>
+  <aside>
+    {{ partial "inquiry.html" $info }}
+    <a href="mailto:{{ hugo.Data.profile.email }}">{{ hugo.Data.profile.email }}</a>
+    <address>{{ (index hugo.Data site.Language.Lang).author.address }}</address>
+  </aside>
+</div>
+{{ end }}

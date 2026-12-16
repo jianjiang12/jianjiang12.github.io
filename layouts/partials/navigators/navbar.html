@@ -1,0 +1,61 @@
+{{ $lang := site.Language.Lang }}
+{{ $ui := (index hugo.Data $lang).site }}
+{{ $home := site.Home.RelPermalink }}
+{{ $posts := (site.GetPage "/posts").RelPermalink }}
+{{ $members := (site.GetPage "/members").RelPermalink }}
+{{ $resources := (site.GetPage "/resources").RelPermalink }}
+<nav class="lab-nav" id="top-navbar" aria-label="{{ $ui.menu }}">
+  <div class="container">
+    <a class="lab-brand" href="{{ $home }}">
+      <img src="{{ (resources.Get site.Params.logo.main).RelPermalink }}" alt="" width="42" height="36">
+      <span lang="en">{{ range $i, $word := split site.Params.groupName " " }}{{ if $i }} <b>{{ $word }}</b>{{ else }}{{ $word }}{{ end }}{{ end }}</span>
+    </a>
+    <ul class="main-links" id="lab-menu">
+      <li><a href="{{ $home }}#about">{{ $ui.about }}</a></li>
+      <li class="has-submenu">
+        <a href="{{ $home }}#research">{{ $ui.research }}</a>
+        <button type="button" aria-label="{{ $ui.research }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="research-links"><i data-feather="chevron-down"></i></button>
+        <ul id="research-links">
+          <li><a href="{{ $posts }}#research">{{ $ui.allResearch }}</a></li>
+          {{ range (where site.RegularPages "Params.channel" "research").ByWeight }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+        </ul>
+      </li>
+      <li class="has-submenu">
+        <a href="{{ $home }}#news">{{ $ui.news }}</a>
+        <button type="button" aria-label="{{ $ui.news }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="news-links"><i data-feather="chevron-down"></i></button>
+        <ul id="news-links">
+          <li><a href="{{ $posts }}#news">{{ $ui.allNews }}</a></li>
+          {{ range slice "papers" "updates" }}<li><a href="{{ $posts }}#{{ . }}">{{ index $ui.category . }}</a></li>{{ end }}
+        </ul>
+      </li>
+      <li class="has-submenu">
+        <a href="{{ $members }}">{{ $ui.members }}</a>
+        <button type="button" aria-label="{{ $ui.members }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="member-links"><i data-feather="chevron-down"></i></button>
+        <ul id="member-links">
+          <li><a href="{{ $members }}">{{ $ui.allMembers }}</a></li>
+          {{ range hugo.Data.members }}
+            <li><a href="{{ $members }}#{{ .id }}">{{ index . $lang }}{{ if eq $lang "zh-cn" }} · {{ .en }}{{ end }}</a></li>
+          {{ end }}
+        </ul>
+      </li>
+      <li><a href="{{ (site.GetPage "/publications").RelPermalink }}">{{ $ui.publications }}</a></li>
+      <li class="has-submenu">
+        <a href="{{ $resources }}">{{ $ui.resources }}</a>
+        <button type="button" aria-label="{{ $ui.resources }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="resources-links"><i data-feather="chevron-down"></i></button>
+        <ul id="resources-links">
+          {{ range hugo.Data.resources }}
+            <li><a href="{{ $resources }}#{{ .id }}">{{ index . $lang }}</a></li>
+          {{ end }}
+        </ul>
+      </li>
+      <li><a href="{{ (site.GetPage "/join").RelPermalink }}">{{ $ui.join }}</a></li>
+    </ul>
+    <ul class="lab-tools" data-theme-label="{{ $ui.theme }}">
+      {{ partial "navigators/lang-selector.html" . }}
+      {{ partial "navigators/theme-selector.html" . }}
+      <li class="menu-switch"><button type="button" aria-controls="lab-menu" aria-expanded="false" aria-label="{{ $ui.menu }}"><i data-feather="menu"></i></button></li>
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,13 @@
+section: {id: join, name: 加入我们, enable: true, weight: 6}
+summary: 对水、界面或分子模拟感兴趣？欢迎来信介绍想研究的问题和计划加入的时间。
+details: 查看招募信息
+inquiry: 一键邮件咨询
+subject: 咨询加入厦门大学 Jiang Group 的机会
+body: |-
+  江老师，您好！
+
+  我想了解加入 Jiang Group 的机会。
+  姓名与所在单位：
+  意向岗位：
+  感兴趣的方向与已有经验：
+  计划加入时间：

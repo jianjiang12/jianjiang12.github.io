@@ -1,0 +1,14 @@
+{{ define "content" }}
+{{ $ui := (index hugo.Data site.Language.Lang).site }}
+<nav class="lab-tabs" data-archive aria-label="{{ $ui.allPosts }}">
+  <a href="#all">{{ $ui.allPosts }}</a>
+  <a href="#research">{{ $ui.research }}</a>
+  <a href="#news">{{ $ui.allNews }}</a>
+  <a href="#papers">{{ $ui.category.papers }}</a>
+  <a href="#updates">{{ $ui.category.updates }}</a>
+</nav>
+<div class="stories archive">
+  {{ range (where .RegularPages "Params.channel" "research").ByWeight }}{{ partial "post-card.html" . }}{{ end }}
+  {{ range (where .RegularPages "Params.channel" "news").ByDate.Reverse }}{{ partial "post-card.html" . }}{{ end }}
+</div>
+{{ end }}

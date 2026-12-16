@@ -1,0 +1,2 @@
+# Include draft articles in the local preview only.
+buildDrafts: true

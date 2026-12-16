@@ -1,0 +1,9 @@
+{{ define "content" }}
+  {{ partial "sections/home.html" . }}
+  {{ $sections := (index hugo.Data site.Language.Lang).sections }}
+  {{ range $i, $section := where (sort $sections "section.weight") "section.enable" true }}
+    <div class="section-holder {{ if modBool $i 2 }}bg-primary{{ else }}bg-secondary{{ end }}">
+      {{ partial (printf "sections/%s.html" $section.section.id) $section }}
+    </div>
+  {{ end }}
+{{ end }}

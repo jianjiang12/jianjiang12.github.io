@@ -1,0 +1,7 @@
+{{ $info := (index hugo.Data site.Language.Lang).site }}
+{{ $image := partial "helpers/get-hero.html" (dict "context" . "width" "1200x") }}
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ or .Description (.Summary | plainify) $info.description }}">
+<meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}">
+<meta property="og:image" content="{{ $image.Permalink }}">
+<meta property="og:url" content="{{ .Permalink }}">

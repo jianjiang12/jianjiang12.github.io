@@ -1,0 +1,47 @@
+{{ define "content" }}
+{{ $data := index hugo.Data site.Language.Lang }}
+{{ $author := $data.author }}
+{{ $about := $data.sections.about }}
+{{ $contact := hugo.Data.profile }}
+<article class="faculty-profile">
+  <header class="profile-header">
+    {{ with resources.Get (printf "images/members/%s" $contact.photo) }}
+      {{ $image := .Fit "360x480 webp q90" }}
+      <img class="profile-photo" src="{{ $image.RelPermalink }}" alt="{{ $author.name }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
+    {{ end }}
+    <div>
+      <p class="eyebrow">{{ $about.section.name }}</p>
+      <h1>{{ $author.name }} <small>{{ $author.alternateName }}</small></h1>
+      <p class="profile-role">{{ $author.role }} · {{ $author.college }}</p>
+      <p>{{ .Params.supervision }}</p>
+      <div class="profile-contacts">
+        <a class="text-link" href="mailto:{{ $contact.email }}"><i data-feather="mail"></i>{{ $contact.email }}</a>
+        {{ with $contact.orcid }}
+          <a class="text-link" href="https://orcid.org/{{ . }}" rel="me" lang="en">ORCID {{ . }} <i data-feather="arrow-up-right" aria-hidden="true"></i></a>
+        {{ end }}
+        <address><i data-feather="map-pin"></i> {{ $author.address }}</address>
+      </div>
+    </div>
+  </header>
+  <div class="profile-details">
+    <section>
+      <h2>{{ $data.sections.research.section.name }}</h2>
+      {{ .Content }}
+      <ul class="profile-topics">
+        {{ range (where site.RegularPages "Params.channel" "research").ByWeight }}
+          {{ $image := partial "helpers/get-hero.html" (dict "context" . "width" "180x") }}
+          <li><a href="{{ .RelPermalink }}"><img src="{{ $image.RelPermalink }}" alt="" width="78" height="47">{{ .Title }}<i data-feather="arrow-right"></i></a></li>
+        {{ end }}
+      </ul>
+    </section>
+    <section>
+      <h2>{{ .Params.history }}</h2>
+      {{ partial "history.html" $about.history }}
+      <div class="lab-actions">
+        <a class="main-action" href="{{ (site.GetPage "/publications").RelPermalink }}?author={{ hugo.Data.en.author.name | urlquery }}">{{ .Params.papers }} <i data-feather="arrow-right"></i></a>
+        <a class="text-link" href="{{ (site.GetPage "/join").RelPermalink }}">{{ $data.site.join }} <i data-feather="arrow-right"></i></a>
+      </div>
+    </section>
+  </div>
+</article>
+{{ end }}

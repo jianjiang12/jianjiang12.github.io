@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Run from the repository or via its absolute path. No global shell setup needed.
+set -euo pipefail
+cd "$(dirname "$0")"
+root=$(pwd -P)
+tools=$(dirname "$root")/.tools
+if [[ -x "$tools/bin/hugo" && -x "$tools/go/bin/go" ]]; then
+  export PATH="$tools/bin:$tools/go/bin:$PATH"
+  export HUGO_CACHEDIR="$tools/hugocache" GOPATH="$tools/gopath" GOCACHE="$tools/gocache"
+  export npm_config_cache="$tools/npm-cache"
+fi
+export GOMAXPROCS="${GOMAXPROCS:-4}"
+url=http://127.0.0.1:1313/
+preview=(hugo server --bind 127.0.0.1 --port 1313 --baseURL "$url" --renderToMemory --disableFastRender --noHTTPCache)
+state=.preview
+pidfile="$state/$(hostname).pid"
+log="$state/$(hostname).log"
+
+is_preview() {
+  [[ -r "$pidfile" ]] && read -r pid < "$pidfile" &&
+    [[ "$pid" =~ ^[1-9][0-9]*$ && "$(readlink "/proc/$pid/cwd")" == "$root" ]] &&
+    [[ "$(tr '\0' ' ' < "/proc/$pid/cmdline")" == "${preview[*]} " ]]
+}
+check_preview() {
+  curl --noproxy '*' --fail --silent --max-time 2 --output /dev/null "$url"
+}
+case "${1:-help}" in
+  orcid) exec python3 scripts/check_orcid.py ;;
+  install) npm ci --ignore-scripts --no-fund --no-audit && hugo mod graph ;;
+  build) exec hugo --minify --cleanDestinationDir ;;
+  serve) exec "${preview[@]}" ;;
+  start)
+    if ! is_preview; then
+      mkdir -p "$state"
+      nohup setsid "${preview[@]}" > "$log" 2>&1 < /dev/null &
+      pid=$!
+      echo "$pid" > "$pidfile"
+    fi
+    for i in {1..50}; do
+      if is_preview && grep -q 'Web Server is available' "$log" && check_preview; then
+        echo "Preview on $(hostname) (PID $pid)  $url"
+        exit 0
+      fi
+      kill -0 "$pid" 2>/dev/null || break
+      sleep 0.2
+    done
+    tail -n 20 "$log" >&2
+    exit 1
+    ;;
+  status)
+    if is_preview && check_preview; then
+      echo "Preview on $(hostname) (PID $pid)  $url"
+    else
+      echo "Preview unavailable on $(hostname). Check $log or run ./site start."
+      exit 1
+    fi
+    ;;
+  stop)
+    if is_preview; then
+      kill -TERM "$pid"
+      echo "Stopped preview on $(hostname) (PID $pid)"
+    else
+      echo "No managed preview running on $(hostname)."
+    fi
+    ;;
+  *) echo "Usage: ./site {start|status|stop|serve|build|install|orcid}" ;;
+esac

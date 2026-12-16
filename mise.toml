@@ -1,32 +1,18 @@
 [tools]
-hugo-extended = 'latest'
-node = 'latest'
-go = 'latest'
+hugo-extended = '0.163.3'
+node = '20.20.2'
+go = '1.27.5'
 
 [tasks.install]
-description = "Install dependencies"
-run = ["hugo mod tidy", "hugo mod npm pack", "npm install"]
+description = "Install locked frontend dependencies"
+run = "npm ci --ignore-scripts"
 
 [tasks.build]
 description = "Build Hugo site"
 depends = ["install"]
-run = "hugo --gc --minify"
+run = "hugo --minify"
 
 [tasks.server]
-description = "Run hugo server"
-depends = "install"
-run = "hugo server -w"
-
-[tasks.update]
-description = "Update the theme to latest release"
-run = "hugo mod get -u"
-depends_post = "install"
-
-[tasks.update-to-main]
-description = "Update the theme to main branch"
-run = "hugo mod get github.com/hugo-toha/toha/v4@main"
-depends_post = "install"
-
-[tasks.fix-security]
-description = "Run npm audit fix"
-run = "npm audit fix --force"
+description = "Preview locally at http://127.0.0.1:1313/"
+depends = ["install"]
+run = "hugo server --bind 127.0.0.1 --baseURL http://127.0.0.1:1313/ --disableFastRender"

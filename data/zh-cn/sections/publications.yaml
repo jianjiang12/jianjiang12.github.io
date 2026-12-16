@@ -1,0 +1,41 @@
+section:
+  id: publications
+  name: 论文
+  weight: 4
+  enable: true
+  showOnNavbar: true
+title: 近期代表作
+viewAll: 查看全部论文
+collection: 论文分类
+all: 所有论文
+featured: 代表性论文
+topics: 研究标签
+match: 同时包含所选标签
+year: 年份
+allYears: 所有年份
+before2026: 2026 年以前
+journal: 期刊
+allJournals: 所有期刊
+author: 作者
+allAuthors: 所有作者
+reset: 清空筛选
+empty: 没有符合这些条件的论文。
+count: "共 %d 篇论文"
+singular: "共 1 篇论文"
+published: 在线发表
+dateFormat: 2006年1月2日
+repositoryLink: 代码与数据
+preprint: 预印本
+correction: 作者勘误
+tags:
+  confinement: 纳米限域
+  water: 水与冰
+  phase: 相变
+  transport: 传输性质
+  materials: 二维材料
+  machine-learning: 机器学习
+  first-principles: 第一性原理
+  growth: 晶体生长
+  wetting: 润湿
+  salts: 盐类
+  catalysis: 催化

@@ -1,0 +1,10 @@
+{{ $ui := (index hugo.Data site.Language.Lang).site }}
+<section id="news" class="container academic">
+  <div class="lab-heading">
+    <h2>{{ .section.name }}</h2>
+    <a class="text-link" href="{{ (site.GetPage "/posts").RelPermalink }}#news">{{ $ui.allNews }} <i data-feather="arrow-right"></i></a>
+  </div>
+  <div class="stories">
+    {{ range first 3 (where site.RegularPages "Params.channel" "news").ByDate.Reverse }}{{ partial "post-card.html" . }}{{ end }}
+  </div>
+</section>

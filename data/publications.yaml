@@ -1,0 +1,443 @@
+# Journal articles, checked against https://orcid.org/0000-0002-0579-5194 and Crossref.
+# Run ./site orcid to list new public records, using exclusions from profile.yaml.
+# Attach preprints and corrections to the journal article to avoid double counting.
+# year is the journal issue year and date is the first online publication date.
+# List all authors in publication order. Use the DOI without https://doi.org/.
+- title: Neural-Network-Based Molecular Dynamics Unravel Generic Multitransition States in CVD Growth of Planar Honeycomb 2D Lattices
+  authors:
+    - Shuaihua Lu
+    - Zhuqin Zhang
+    - Jian Jiang
+    - Zhongfan Liu
+    - Ting Cheng
+    - Jinlan Wang
+    - Xiao Cheng Zeng
+  journal: Journal of the American Chemical Society
+  year: 2026
+  date: "2026-09-10"
+  featured: false
+  tags: [growth, materials, machine-learning]
+  citation: "148, 40105–40119"
+  doi: 10.1021/jacs.6c12198
+
+- title: Matter in ångström-scale two-dimensional confinement
+  authors:
+    - Mingzhan Wang
+    - Jian Jiang
+    - Changxiong Huang
+    - Wenjun Zhang
+    - Xiao Cheng Zeng
+  journal: Nature Reviews Chemistry
+  year: 2026
+  date: "2026-03-11"
+  featured: true
+  tags: [confinement, transport]
+  citation: "10, 243–257"
+  doi: 10.1038/s41570-026-00805-y
+  correctionDoi: 10.1038/s41570-026-00823-w
+
+- title: Experimental observation of liquid–solid transition of nanoconfined water at ambient temperature
+  authors:
+    - Wentian Zheng
+    - Shichen Zhang
+    - Jian Jiang
+    - Yipeng He
+    - Rainer Stöhr
+    - Andrej Denisenko
+    - Jörg Wrachtrup
+    - Xiao Cheng Zeng
+    - Ke Bian
+    - En-Ge Wang
+    - Ying Jiang
+  journal: Nature Materials
+  year: 2026
+  date: "2026-01-12"
+  featured: true
+  tags: [confinement, water, phase]
+  citation: "25, 495–501"
+  doi: 10.1038/s41563-025-02456-8
+  preprintDoi: 10.48550/arXiv.2412.15001
+  codeUrl: https://doi.org/10.5281/zenodo.17555910
+
+- title: Twisted bilayer Ice as a new class of hydrogen-bonding moiré materials
+  authors:
+    - Liya Wang
+    - Jian Jiang
+    - Siyi Liu
+    - Shuying Lin
+    - Jiajie Yan
+    - YinBo Zhu
+    - Jun Xia
+    - Ruijie Wang
+    - Chengyuan Wang
+    - Chun Tang
+    - Xiao Cheng Zeng
+  journal: Nature Communications
+  year: 2025
+  date: "2025-10-01"
+  featured: true
+  tags: [water, materials]
+  citation: "16, 8762"
+  doi: 10.1038/s41467-025-63833-0
+  repository: MLP-for-2D-ices
+
+- title: Ultraclean monolayer amorphous carbon yields a high-precision proton beam
+  authors:
+    - Huihui Lin
+    - Jian Jiang
+    - Yanxin Dou
+    - Pin Lyu
+    - Xiaocang Han
+    - Yuan Meng
+    - Yuanyuan He
+    - Xin Zhou
+    - Kangshu Li
+    - Guoming Lin
+    - Yu Teng
+    - Jinxing Chen
+    - Yang Meng
+    - Thomas Osipowicz
+    - Xiaoxu Zhao
+    - Xiao Cheng Zeng
+    - Jiong Lu
+  journal: Nature Nanotechnology
+  year: 2025
+  date: "2025-07-28"
+  featured: true
+  tags: [materials, transport]
+  citation: "20, 1431–1438"
+  doi: 10.1038/s41565-025-01968-3
+  preprintDoi: 10.21203/rs.3.rs-5311332/v1
+  repository: MLP-for-H2-splitting
+
+- title: Rich Phase Behaviors of One-Dimensional Interfacial Water via Tuning Interfacial Water–Solid Interaction
+  authors:
+    - Yuan Liu
+    - Yangyang Pu
+    - Jian Jiang
+    - Xiao Cheng Zeng
+  journal: The Journal of Physical Chemistry Letters
+  year: 2025
+  date: "2025-01-22"
+  featured: false
+  tags: [water, phase, confinement]
+  citation: "16, 1066–1072"
+  doi: 10.1021/acs.jpclett.4c03338
+
+- title: Probing structural superlubricity of two-dimensional water transport with atomic resolution
+  authors:
+    - Da Wu
+    - Zhengpu Zhao
+    - Bo Lin
+    - Yizhi Song
+    - Jiajie Qi
+    - Jian Jiang
+    - Zifeng Yuan
+    - Bowei Cheng
+    - Mengze Zhao
+    - Ye Tian
+    - Zhichang Wang
+    - Muhong Wu
+    - Ke Bian
+    - Kai-Hui Liu
+    - Li-Mei Xu
+    - Xiao Cheng Zeng
+    - En-Ge Wang
+    - Ying Jiang
+  journal: Science
+  year: 2024
+  date: "2024-06-13"
+  featured: false
+  tags: [water, transport, confinement]
+  citation: "384, 1254–1259"
+  doi: 10.1126/science.ado1544
+
+- title: Two-dimensional ice-like water adlayers on a mica surface with and without a graphene coating under ambient conditions
+  authors:
+    - Xiaojiao Li
+    - Ye-Guang Fang
+    - Qi Bai
+    - Jian Jiang
+    - Xiao Cheng Zeng
+    - Joseph S. Francisco
+    - Chongqin Zhu
+    - Weihai Fang
+  journal: Nanoscale
+  year: 2024
+  date: "2024-05-21"
+  featured: false
+  tags: [water, materials, wetting]
+  citation: "16, 11542–11549"
+  doi: 10.1039/d4nr00748d
+
+- title: Formation of a two-dimensional helical square tube ice in hydrophobic nanoslit using the TIP5P water model
+  authors:
+    - Jiaxian Li
+    - Chongqin Zhu
+    - Wenhui Zhao
+    - Yurui Gao
+    - Jaeil Bai
+    - Jian Jiang
+    - Xiao Cheng Zeng
+  journal: The Journal of Chemical Physics
+  year: 2024
+  date: "2024-04-25"
+  featured: false
+  tags: [water, confinement, phase]
+  citation: "160, 164716"
+  doi: 10.1063/5.0205343
+
+- title: Assisted Self-Assembly of Nanoporous Ices via Carbon Nanomaterial Templates
+  authors:
+    - Yuan Liu
+    - Weiduo Zhu
+    - Jian Jiang
+    - Yurui Gao
+    - Chongqin Zhu
+    - Chang Liu
+    - Jijun Zhao
+    - Joseph S. Francisco
+    - Xiao Cheng Zeng
+  journal: The Journal of Physical Chemistry Letters
+  year: 2024
+  date: "2024-02-08"
+  featured: false
+  tags: [water, materials, confinement]
+  citation: "15, 1811–1817"
+  doi: 10.1021/acs.jpclett.4c00032
+
+- title: Rich proton dynamics and phase behaviours of nanoconfined ices
+  authors:
+    - Jian Jiang
+    - Yurui Gao
+    - Lei Li
+    - Yuan Liu
+    - Weiduo Zhu
+    - Chongqin Zhu
+    - Joseph S. Francisco
+    - Xiao Cheng Zeng
+  journal: Nature Physics
+  year: 2024
+  date: "2024-01-22"
+  featured: true
+  tags: [confinement, water, transport, machine-learning]
+  citation: "20, 456–464"
+  doi: 10.1038/s41567-023-02341-8
+  repository: MLP-for-2D-ices
+
+- title: "Graphene/Hexagonal Boron Nitride Heterostructures for O₂ Activation and CO Oxidation: Metal-Free Catalysts by Design"
+  authors:
+    - Keke Mao
+    - Wei Zhang
+    - Jian Jiang
+    - Jun Dai
+    - Xiao Cheng Zeng
+  journal: The Journal of Physical Chemistry Letters
+  year: 2024
+  date: "2024-01-17"
+  featured: false
+  tags: [materials, catalysis]
+  citation: "15, 785–793"
+  doi: 10.1021/acs.jpclett.3c03383
+
+- title: Temperature-pressure phase diagram of confined monolayer water/ice at first-principles accuracy with a machine-learning force field
+  authors:
+    - Bo Lin
+    - Jian Jiang
+    - Xiao Cheng Zeng
+    - Lei Li
+  journal: Nature Communications
+  year: 2023
+  date: "2023-07-11"
+  featured: false
+  tags: [water, phase, machine-learning]
+  citation: "14, 4110"
+  doi: 10.1038/s41467-023-39829-z
+
+- title: Evidence of Formation of 1–10 nm Diameter Ice Nanotubes in Double-Walled Carbon Nanotube Capillaries
+  authors:
+    - Yuan Liu
+    - Jian Jiang
+    - Yangyang Pu
+    - Joseph S. Francisco
+    - Xiao Cheng Zeng
+  journal: ACS Nano
+  year: 2023
+  date: "2023-03-20"
+  featured: false
+  tags: [water, confinement, phase]
+  citation: "17, 6922–6931"
+  doi: 10.1021/acsnano.3c00720
+
+- title: Evidence of Formation of Monolayer Hydrated Salts in Nanopores
+  authors:
+    - Wenhui Zhao
+    - Wen Wu Xu
+    - Jian Jiang
+    - Xiaorong Zhao
+    - Xiangmei Duan
+    - Yunxiang Sun
+    - Joseph S. Francisco
+    - Xiao Cheng Zeng
+  journal: Journal of the American Chemical Society
+  year: 2022
+  date: "2022-10-05"
+  featured: false
+  tags: [salts, confinement, water]
+  citation: "144, 18976–18985"
+  doi: 10.1021/jacs.2c07372
+
+- title: Two-dimensional monolayer salt nanostructures can spontaneously aggregate rather than dissolve in dilute aqueous solutions
+  authors:
+    - Wenhui Zhao
+    - Yunxiang Sun
+    - Weiduo Zhu
+    - Jian Jiang
+    - Xiaorong Zhao
+    - Dongdong Lin
+    - Wenwu Xu
+    - Xiangmei Duan
+    - Joseph S. Francisco
+    - Xiao Cheng Zeng
+  journal: Nature Communications
+  year: 2021
+  date: "2021-09-23"
+  featured: false
+  tags: [salts, water, materials]
+  citation: "12, 5602"
+  doi: 10.1038/s41467-021-25938-0
+
+- title: Formation of porous ice frameworks at room temperature
+  authors:
+    - Yuan Liu
+    - Weiduo Zhu
+    - Jian Jiang
+    - Chongqin Zhu
+    - Chang Liu
+    - Ben Slater
+    - Lars Ojamäe
+    - Joseph S. Francisco
+    - Xiao Cheng Zeng
+  journal: Proceedings of the National Academy of Sciences
+  year: 2021
+  date: "2021-07-29"
+  featured: false
+  tags: [water, phase]
+  citation: "118, e2104442118"
+  doi: 10.1073/pnas.2104442118
+
+- title: Formation of dimethyl carbonate via direct esterification of CO₂ with methanol on reduced or stoichiometric CeO₂(111) and (110) surfaces
+  authors:
+    - Jian Jiang
+    - Chris M. Marin
+    - Avinash Kumar Both
+    - Chin Li Cheung
+    - Lei Li
+    - Xiao Cheng Zeng
+  journal: Physical Chemistry Chemical Physics
+  year: 2021
+  date: "2021-07-19"
+  featured: false
+  tags: [catalysis, first-principles]
+  citation: "23, 16150–16156"
+  doi: 10.1039/d1cp02152d
+
+- title: Multiple Wetting–Dewetting States of a Water Droplet on Dual-Scale Hierarchical Structured Surfaces
+  authors:
+    - Yurui Gao
+    - Yuan Liu
+    - Jian Jiang
+    - Chongqin Zhu
+    - Craig Zuhlke
+    - Dennis Alexander
+    - Joseph S. Francisco
+    - Xiao Cheng Zeng
+  journal: JACS Au
+  year: 2021
+  date: "2021-06-24"
+  featured: false
+  tags: [water, wetting]
+  citation: "1, 955–966"
+  doi: 10.1021/jacsau.1c00183
+
+- title: First-Principles Molecular Dynamics Simulations of the Spontaneous Freezing Transition of 2D Water in a Nanoslit
+  authors:
+    - Jian Jiang
+    - Yurui Gao
+    - Weiduo Zhu
+    - Yuan Liu
+    - Chongqin Zhu
+    - Joseph S. Francisco
+    - Xiao Cheng Zeng
+  journal: Journal of the American Chemical Society
+  year: 2021
+  date: "2021-05-19"
+  featured: false
+  tags: [confinement, water, phase, first-principles]
+  citation: "143, 8177–8183"
+  doi: 10.1021/jacs.1c03243
+
+- title: Direct observation of 2-dimensional ices on different surfaces near room temperature without confinement
+  authors:
+    - Chongqin Zhu
+    - Yurui Gao
+    - Weiduo Zhu
+    - Jian Jiang
+    - Jie Liu
+    - Jianjun Wang
+    - Joseph S. Francisco
+    - Xiao Cheng Zeng
+  journal: Proceedings of the National Academy of Sciences
+  year: 2019
+  date: "2019-08-02"
+  featured: false
+  tags: [water, materials, phase]
+  citation: "116, 16723–16728"
+  doi: 10.1073/pnas.1905917116
+
+- title: "PtPd(111) Surface versus PtAu(111) Surface: Which One Is More Active for Methanol Oxidation?"
+  authors:
+    - Guojian You
+    - Jian Jiang
+    - Ming Li
+    - Lei Li
+    - Dianyong Tang
+    - Jin Zhang
+    - Xiao Cheng Zeng
+    - Rongxing He
+  journal: ACS Catalysis
+  year: 2018
+  date: "2017-11-30"
+  featured: false
+  tags: [catalysis, first-principles]
+  citation: "8, 132–143"
+  doi: 10.1021/acscatal.7b02698
+
+- title: Mechanism of Metal Catalyzed Healing of Large Structural Defects in Graphene
+  authors:
+    - Lijuan Meng
+    - Jian Jiang
+    - Jinlan Wang
+    - Feng Ding
+  journal: The Journal of Physical Chemistry C
+  year: 2014
+  date: "2013-12-23"
+  featured: false
+  tags: [materials, growth, catalysis]
+  citation: "118, 720–724"
+  doi: 10.1021/jp409471a
+
+- title: Defect Healing of Chemical Vapor Deposition Graphene Growth by Metal Substrate Step
+  authors:
+    - Lijuan Meng
+    - Zilu Wang
+    - Jian Jiang
+    - Yonghong Yang
+    - Jinlan Wang
+  journal: The Journal of Physical Chemistry C
+  year: 2013
+  date: "2013-07-16"
+  featured: false
+  tags: [materials, growth]
+  citation: "117, 15260–15265"
+  doi: 10.1021/jp312802e

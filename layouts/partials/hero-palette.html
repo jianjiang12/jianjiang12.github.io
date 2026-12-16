@@ -1,0 +1,38 @@
+{{ $night := partialCached "helpers/panorama.html" site.Params.darkBackground site.Params.darkBackground }}
+{{ $choices := slice }}
+{{ if hugo.IsDevelopment }}
+  {{ range hugo.Data.palettes }}
+    {{ $choices = $choices | append (partialCached "helpers/panorama.html" .image .image) }}
+  {{ end }}
+{{ end }}
+<script>
+  (() => {
+    const hero = document.getElementById('home')
+    const image = hero.querySelector('.panorama')
+    function show(scene) {
+      if (hero.dataset.palette === scene.id) return
+      hero.dataset.palette = scene.id
+      image.srcset = scene.srcset
+      image.src = scene.src
+    }
+    {{ if hugo.IsDevelopment }}
+    // An explicit gallery preview stays fixed in both languages.
+    const palette = new URLSearchParams(location.search).get('palette')
+    const choices = {{ $choices }}
+    const preview = choices.find(option => option.id === palette)
+    if (preview) {
+      show(preview)
+      document.querySelectorAll('.language-link').forEach(link => {
+        link.search = '?palette=' + palette
+      })
+      return
+    }
+    {{ end }}
+    const root = document.documentElement
+    const day = {{ . }}
+    const night = {{ $night }}
+    const sync = () => show(root.dataset.theme === 'dark' ? night : day)
+    sync()
+    new MutationObserver(sync).observe(root, { attributeFilter: ['data-theme'] })
+  })()
+</script>

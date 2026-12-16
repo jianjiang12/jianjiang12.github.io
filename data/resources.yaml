@@ -1,0 +1,29 @@
+# Only include public-facing URLs. Authentication must be enforced by the destination service.
+- id: external
+  icon: globe
+  en: External resources
+  zh-cn: 外部资源
+  description:
+    en: Simulation tools, documentation and open research data.
+    zh-cn: 分子模拟工具、使用手册及开放研究数据。
+  links:
+    - {name: LAMMPS, url: 'https://www.lammps.org/'}
+    - {name: DeePMD-kit, url: 'https://docs.deepmodeling.com/projects/deepmd/'}
+    - {name: MLP-for-2D-ices, url: 'https://github.com/jianjiang12/MLP-for-2D-ices'}
+    - {name: MLP-for-H2-splitting, url: 'https://github.com/jianjiang12/MLP-for-H2-splitting'}
+- id: internal
+  icon: lock
+  en: Internal resources
+  zh-cn: 内部资源
+  description:
+    en: Group documents and shared materials. Access is available by request.
+    zh-cn: 组内文档与共享资料。入口暂未开放，可邮件咨询。
+  links: []
+- id: ftp
+  icon: server
+  en: FTP
+  zh-cn: FTP
+  description:
+    en: Research file transfers. Contact the group for access information.
+    zh-cn: 科研文件传输。入口暂未开放，可邮件咨询。
+  links: []

@@ -1,4 +1,7 @@
-resources/*
-node_modules/*
-public/*
-.vscode/
+/resources/
+/node_modules/
+/public/
+/.vscode/
+/.hugo_build.lock
+/assets/jsconfig.json
+/.preview/

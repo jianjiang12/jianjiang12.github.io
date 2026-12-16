@@ -1,0 +1,82 @@
+{{ $labels := (index hugo.Data site.Language.Lang).sections.publications }}
+{{ $papers := sort hugo.Data.publications "date" "desc" }}
+{{ $years := slice }}
+{{ $journals := slice }}
+{{ $authors := slice }}
+{{ $topics := slice }}
+{{ range $papers }}
+  {{ $years = $years | append .year }}
+  {{ $journals = $journals | append .journal }}
+  {{ $authors = $authors | append .authors }}
+  {{ $topics = $topics | append .tags }}
+{{ end }}
+{{ $years = sort (uniq $years) "value" "desc" }}
+
+{{/* Without JavaScript the full bibliography remains readable, with all links live. */}}
+<form class="paper-browser" autocomplete="off">
+  <aside class="paper-sidebar" hidden>
+    <fieldset>
+      <legend>{{ $labels.collection }}</legend>
+      <div class="paper-collections">
+        <label>
+          <input class="visually-hidden" type="radio" name="collection" value="all" checked>
+          <span>{{ $labels.all }} <small>{{ len $papers }}</small></span>
+        </label>
+        <label>
+          <input class="visually-hidden" type="radio" name="collection" value="featured">
+          <span>{{ $labels.featured }} <small>{{ len (where $papers "featured" true) }}</small></span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>{{ $labels.topics }}</legend>
+      <div class="paper-tags">
+        {{ range uniq $topics }}
+          <label>
+            <input class="visually-hidden" type="checkbox" name="tag" value="{{ . }}">
+            <span>{{ index $labels.tags . | default . }}</span>
+          </label>
+        {{ end }}
+      </div>
+      <small>{{ $labels.match }}</small>
+    </fieldset>
+  </aside>
+  <div class="paper-results">
+    <div class="paper-controls" hidden>
+      <div class="paper-filters">
+        <label>{{ $labels.year }}
+          <select name="year">
+            <option value="">{{ $labels.allYears }}</option>
+            {{ range $years }}<option>{{ . }}</option>{{ end }}
+            <option value="before-2026">{{ $labels.before2026 }}</option>
+          </select>
+        </label>
+        <label>{{ $labels.journal }}
+          <select name="journal">
+            <option value="">{{ $labels.allJournals }}</option>
+            {{ range sort (uniq $journals) }}<option lang="en">{{ . }}</option>{{ end }}
+          </select>
+        </label>
+        <label>{{ $labels.author }}
+          <select name="author">
+            <option value="">{{ $labels.allAuthors }}</option>
+            {{ range sort (uniq $authors) }}<option lang="en">{{ . }}</option>{{ end }}
+          </select>
+        </label>
+      </div>
+      <div class="paper-status">
+        <output data-count="{{ $labels.count }}" data-singular="{{ $labels.singular }}" aria-live="polite"></output>
+        <button type="reset"><i data-feather="rotate-ccw" aria-hidden="true"></i> {{ $labels.reset }}</button>
+      </div>
+    </div>
+    <p class="paper-empty" hidden>{{ $labels.empty }}</p>
+    {{ range $years }}
+      <section class="paper-year" data-year="{{ . }}">
+        <h2>{{ . }}</h2>
+        {{ range where $papers "year" . }}
+          {{ partial "paper-row.html" (dict "paper" . "labels" $labels) }}
+        {{ end }}
+      </section>
+    {{ end }}
+  </div>
+</form>

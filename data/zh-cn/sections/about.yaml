@@ -1,0 +1,21 @@
+section:
+  id: about
+  name: 个人简介
+  weight: 3
+  enable: true
+  showOnNavbar: true
+intro: 当水只有几层分子那么厚时，它会怎样结冰？
+summary: 我研究狭小空间里的水分子如何排列，以及质子如何在氢键网络中迁移。通过第一性原理计算和分子动力学模拟，我希望从分子的微观运动出发，解释实验中观察到的物相变化。
+history:
+  - years: 2026 至今
+    institution: 厦门大学
+    role: 教授
+  - years: 2022–2026
+    institution: 香港城市大学
+    role: 博士后
+  - years: 2016–2022
+    institution: 内布拉斯加大学林肯分校
+    role: 博士
+  - years: 2010–2014
+    institution: 东南大学
+    role: 学士

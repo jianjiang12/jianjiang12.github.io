@@ -1,0 +1,10 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}
+{{ with resources.Get site.Params.logo.favicon }}
+  <link rel="icon" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}">
+{{ end }}
+{{ partial "helpers/style-bundle.html" . }}

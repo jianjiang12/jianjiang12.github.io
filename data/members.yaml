@@ -1,0 +1,38 @@
+# Add profiles only after permission to display their details.
+- id: faculty
+  en: Faculty
+  zh-cn: 教师
+  people:
+    - en: Jian Jiang
+      zh-cn: 江健
+      title: {en: Professor, zh-cn: 教授}
+      # The PI's photo and email come from data/profile.yaml.
+      bio:
+        zh-cn: 研究表界面动力学和极端环境下的材料性质，结合第一性原理计算与机器学习开展分子模拟。
+        en: I use first-principles calculations and machine learning to simulate molecular motion at interfaces and study materials under extreme conditions.
+      author: Jian Jiang
+      page: /profile
+- id: ms
+  en: MS
+  zh-cn: 硕士生
+  people:
+    - en: Jingning Qiu
+      zh-cn: 邱静宁
+    - en: Siyong Huang
+      zh-cn: 黄思咏
+- id: bs
+  en: BS
+  zh-cn: 本科生
+  people: []
+- id: phd
+  en: PhD
+  zh-cn: 博士生
+  people:
+    - en: Runlin Ma
+      zh-cn: 马润林
+    - en: Xuan Dou
+      zh-cn: 豆璇
+- id: alumni
+  en: Alumni
+  zh-cn: 毕业成员
+  people: []

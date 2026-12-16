@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 450" width="800" height="450">
+  <title>Disordered water molecules forming a hexagonal ice crystal</title>
+  <defs>
+    <linearGradient id="water" x1=".08" y1=".22" x2=".94" y2=".82">
+      <stop stop-color="#a5d8fa"/>
+      <stop offset=".46" stop-color="#d2f4fc"/>
+      <stop offset="1" stop-color="#68cecf"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/>
+      <stop offset=".53" stop-color="#f4ffff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#f4ffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff" stop-opacity=".2"/>
+      <stop offset=".78" stop-color="#fff" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" cx=".31" cy=".24" r=".81">
+      <stop stop-color="#e8ffff"/>
+      <stop offset=".2" stop-color="#81e4ff"/>
+      <stop offset=".53" stop-color="#20aaf2"/>
+      <stop offset=".83" stop-color="#1b61bb"/>
+      <stop offset=".93" stop-color="#2358a8"/>
+      <stop offset="1" stop-color="#64bfe9"/>
+    </radialGradient>
+    <radialGradient id="teal" cx=".32" cy=".24" r=".81">
+      <stop stop-color="#ebffff"/>
+      <stop offset=".21" stop-color="#87ffef"/>
+      <stop offset=".5" stop-color="#0cd2d0"/>
+      <stop offset=".77" stop-color="#0498a8"/>
+      <stop offset=".93" stop-color="#065e86"/>
+      <stop offset="1" stop-color="#45c6d2"/>
+    </radialGradient>
+    <radialGradient id="white" cx=".32" cy=".24" r=".83">
+      <stop stop-color="white"/>
+      <stop offset=".42" stop-color="#fbffff"/>
+      <stop offset=".72" stop-color="#dcf3fd"/>
+      <stop offset=".91" stop-color="#8db6d3"/>
+      <stop offset="1" stop-color="#d7f4ff"/>
+    </radialGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2=".8" y2=".95">
+      <stop stop-color="#91dceb"/>
+      <stop offset=".26" stop-color="#f5ffff"/>
+      <stop offset=".49" stop-color="#a5f8f8"/>
+      <stop offset=".79" stop-color="#5bd5dc"/>
+      <stop offset="1" stop-color="#c2f7ff"/>
+    </linearGradient>
+    <linearGradient id="facet" x1=".2" y1=".2" x2=".82" y2=".63">
+      <stop stop-color="#0695ad"/>
+      <stop offset=".65" stop-color="#7af2ed"/>
+      <stop offset="1" stop-color="#60cfe8"/>
+    </linearGradient>
+    <radialGradient id="depth">
+      <stop stop-color="#036a86" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#0e7188" stop-opacity="0"/>
+    </radialGradient>
+    <circle id="H" fill="url(#white)" r="13" stroke="#7dbbd3" stroke-width=".65"/>
+    <g id="O">
+      <circle fill="url(#blue)" r="22"/>
+      <ellipse cx="-7" cy="-12" rx="5.6" ry="2.6" transform="rotate(-19 -7 -12)" fill="#fff" opacity=".64"/>
+    </g>
+    <g id="liquid-a">
+      <use xlink:href="#H" x="23.6" y="-13"/>
+      <use xlink:href="#O"/>
+      <use xlink:href="#H" x="6.6" y="26.2"/>
+    </g>
+    <g id="liquid-b">
+      <use xlink:href="#H" x="-8" y="-25.8"/>
+      <use xlink:href="#O"/>
+      <use xlink:href="#H" x="-23" y="14.2"/>
+    </g>
+    <g id="liquid-c">
+      <use xlink:href="#O"/>
+      <use xlink:href="#H" x="-25.9" y="7.7"/>
+      <use xlink:href="#H" x="13.9" y="23.2"/>
+    </g>
+    <g id="liquid-d">
+      <use xlink:href="#H" x="-21.3" y="-16.5"/>
+      <use xlink:href="#O"/>
+      <use xlink:href="#H" x="21.3" y="-16.5"/>
+    </g>
+    <!-- One faceted dendrite and its side branches. -->
+    <path id="dendrite" d="M-14 53L-14 91L-49 112L-49 130L-35 131L-13 118L-13 144L-34 157L-34 171L-23 172L-12 165L-12 183L0 196L12 183L12 165L23 172L34 171L34 157L13 144L13 118L35 131L49 130L49 112L14 91L14 53Z"/>
+    <g id="arm" stroke-linejoin="round">
+      <use xlink:href="#dendrite" fill="url(#ice)" stroke="#fff" stroke-width="2.8"/>
+      <path d="M0 196L12 183L12 165L23 172L34 171L0 151Z M0 151L13 144L13 118L35 131L49 130L0 101Z M0 101L14 91L14 53L0 74Z" fill="url(#facet)"/>
+      <path d="M-14 91L-49 112L-49 130L0 101Z M-13 144L-34 157L-34 171L0 151Z" fill="#6ad9e6"/>
+      <path d="M0 70V194 M-48 129L0 101L48 129 M-33 170L0 151L33 170" stroke="#fff" stroke-width="2.1" fill="none"/>
+      <path d="M-12 183L0 196V176Z M12 183L0 196V176Z" fill="#a5f9ff" opacity=".8"/>
+    </g>
+    <path id="hexagon" d="M0 -79L68.42 -39.5V39.5L0 79L-68.42 39.5V-39.5Z"/>
+    <g id="relief" fill="#137a9b" stroke="#2688a4" stroke-width="3" stroke-linejoin="round">
+      <use xlink:href="#hexagon"/>
+      <use xlink:href="#dendrite"/>
+      <use xlink:href="#dendrite" transform="rotate(60)"/>
+      <use xlink:href="#dendrite" transform="rotate(120)"/>
+      <use xlink:href="#dendrite" transform="rotate(180)"/>
+      <use xlink:href="#dendrite" transform="rotate(240)"/>
+      <use xlink:href="#dendrite" transform="rotate(300)"/>
+    </g>
+    <g id="crystal">
+      <use xlink:href="#arm"/>
+      <use xlink:href="#arm" transform="rotate(60)"/>
+      <use xlink:href="#arm" transform="rotate(120)"/>
+      <use xlink:href="#arm" transform="rotate(180)"/>
+      <use xlink:href="#arm" transform="rotate(240)"/>
+      <use xlink:href="#arm" transform="rotate(300)"/>
+      <use xlink:href="#hexagon" fill="url(#ice)" stroke="#fff" stroke-width="4"/>
+      <path d="M0 0L0 79L68.42 39.5Z M0 0L68.42 -39.5L0 -79Z M0 0L-68.42 -39.5V39.5Z" fill="url(#facet)" opacity=".8"/>
+      <use xlink:href="#hexagon" transform="scale(.61)" stroke="#fff" stroke-width="4" fill="url(#ice)"/>
+      <path d="M0 0L-41.73 24.1L0 48.2Z M0 0L41.73 24.1V-24.1Z M0 0L-41.73 -24.1L0 -48.2Z" fill="#fff" opacity=".72"/>
+      <use xlink:href="#hexagon" transform="scale(.2)" fill="#f0ffff"/>
+    </g>
+    <g id="ice-O">
+      <circle r="17.5" cy="3" fill="url(#depth)"/>
+      <circle r="17.5" fill="url(#teal)"/>
+      <ellipse cx="-6" cy="-10" rx="4.4" ry="2" transform="rotate(-19 -6 -10)" fill="#fff" opacity=".64"/>
+    </g>
+    <g id="ice-H">
+      <use xlink:href="#H" transform="scale(.8)"/>
+    </g>
+    <path id="star" fill="white" d="M0 -15Q1 -1 12 0Q1 1 0 15Q-1 1 -12 0Q-1 -1 0 -15Z"/>
+  </defs>
+  <rect width="800" height="450" fill="url(#water)"/>
+  <ellipse cx="395" cy="212" rx="354" ry="272" fill="url(#light)"/>
+  <g fill="url(#glow)">
+    <circle cx="84" cy="372" r="57"/><circle cx="66" cy="126" r="19"/>
+    <circle cx="136" cy="71" r="35"/><circle cx="342" cy="16" r="10"/>
+    <circle cx="721" cy="41" r="79"/><circle cx="744" cy="337" r="27"/>
+  </g>
+  <g fill="none" stroke="white" stroke-width="1.5" opacity=".52">
+    <path d="M612 -18V52L673 87V157L734 192L795 157V87L734 52V-18 M734 52L673 87 M734 192V262L795 297V367L734 402L673 367V297L734 262 M734 402V472 M673 367L612 402V472"/>
+    <path d="M-41 152Q78 200 165 135T339 124 M-13 329Q97 369 192 307T309 327 M-23 339Q88 390 198 314T326 349"/>
+    <g fill="#fff">
+      <circle cx="673" cy="87" r="3.5"/><circle cx="734" cy="192" r="4.5"/>
+      <circle cx="734" cy="262" r="3.5"/><circle cx="673" cy="367" r="4.5"/>
+    </g>
+  </g>
+  <!-- The irregular hydrogen-bond network on the liquid side. -->
+  <g stroke-linecap="round" fill="none" stroke-width="3" stroke-dasharray="3 7" stroke="#4e9fcf" opacity=".8">
+    <path d="M81 226L178 168L249 211L309 132L219 92L178 168L144 283L249 211L229 326L289 282L249 211"/>
+    <path d="M229 326L176 370 M144 283L176 370 M309 132L387 192 M289 282L402 273 M289 282L337 363"/>
+  </g>
+  <g opacity=".6">
+    <use xlink:href="#liquid-a" transform="translate(81 226) scale(.46)"/>
+    <use xlink:href="#liquid-d" transform="translate(176 370) scale(.54)"/>
+    <use xlink:href="#liquid-a" transform="translate(337 363) scale(.5)"/>
+  </g>
+  <use xlink:href="#liquid-c" transform="translate(219 92) scale(.76)"/>
+  <use xlink:href="#liquid-d" transform="translate(309 132) scale(.91)"/>
+  <use xlink:href="#liquid-a" transform="translate(178 168) scale(.91)"/>
+  <use xlink:href="#liquid-d" transform="translate(144 283) scale(.82)"/>
+  <use xlink:href="#liquid-a" transform="translate(229 326) scale(1.02)"/>
+  <use xlink:href="#liquid-b" transform="translate(289 282) scale(.8)"/>
+  <use xlink:href="#liquid-c" transform="translate(249 211) scale(1.28)"/>
+  <ellipse cx="495" cy="387" rx="207" ry="32" fill="url(#depth)" opacity=".46"/>
+  <g transform="translate(493 219) rotate(12)">
+    <use xlink:href="#relief" transform="translate(2 8)" opacity=".73"/>
+    <use xlink:href="#crystal"/>
+  </g>
+  <!-- Rotate the molecular positions while keeping illumination fixed. -->
+  <g transform="translate(493 219)">
+    <use xlink:href="#ice-H" x="-2.95" y="-67.9"/>
+    <use xlink:href="#ice-H" x="57.33" y="-36.5"/>
+    <use xlink:href="#ice-H" x="60.27" y="31.4"/>
+    <use xlink:href="#ice-H" x="2.95" y="67.9"/>
+    <use xlink:href="#ice-H" x="-57.33" y="36.5"/>
+    <use xlink:href="#ice-H" x="-60.27" y="-31.4"/>
+    <use xlink:href="#ice-O" x="16.43" y="-77.27"/>
+    <use xlink:href="#ice-O" x="75.13" y="-24.41"/>
+    <use xlink:href="#ice-O" x="58.71" y="52.86"/>
+    <use xlink:href="#ice-O" x="-16.43" y="77.27"/>
+    <use xlink:href="#ice-O" x="-75.13" y="24.41"/>
+    <use xlink:href="#ice-O" x="-58.71" y="-52.86"/>
+    <use xlink:href="#ice-H" x="30.31" y="-60.83"/>
+    <use xlink:href="#ice-H" x="67.83" y="-4.17"/>
+    <use xlink:href="#ice-H" x="37.52" y="56.66"/>
+    <use xlink:href="#ice-H" x="-30.31" y="60.83"/>
+    <use xlink:href="#ice-H" x="-67.83" y="4.17"/>
+    <use xlink:href="#ice-H" x="-37.52" y="-56.66"/>
+  </g>
+  <use xlink:href="#star" x="413" y="47"/>
+  <use xlink:href="#star" x="600" y="128"/>
+  <use xlink:href="#star" transform="translate(388 267) scale(.76)"/>
+  <use xlink:href="#star" transform="translate(625 357) scale(1.35)"/>
+  <use xlink:href="#star" transform="translate(699 217) scale(.8)"/>
+</svg>

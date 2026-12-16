@@ -1,0 +1,8 @@
+{{/* RelPermalink includes the project path when hosted on GitHub Pages. */}}
+{{ range .Translations }}
+  <li class="nav-item">
+    <a class="nav-link language-link" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" href="{{ .RelPermalink }}">
+      <i data-feather="globe" aria-hidden="true"></i> {{ .Language.Label }}
+    </a>
+  </li>
+{{ end }}

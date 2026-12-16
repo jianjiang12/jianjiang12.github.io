@@ -1,0 +1,7 @@
+{{ $image := resources.Get . }}
+{{ $wide := $image.Process "webp q90" }}
+{{ $small := $image.Resize "1280x webp q88" }}
+{{ $id := "sunset" }}
+{{ range where hugo.Data.palettes "image" . }}{{ $id = .id }}{{ end }}
+{{ return (dict "id" $id "src" $wide.RelPermalink "small" $small.RelPermalink
+    "srcset" (printf "%s 1280w, %s %dw" $small.RelPermalink $wide.RelPermalink $wide.Width)) }}

@@ -1,0 +1,8 @@
+{{ $ui := (index hugo.Data site.Language.Lang).site }}
+{{ $pages := where site.RegularPages "Params.channel" .Params.channel }}
+{{ if eq .Params.channel "news" }}{{ $pages = $pages.ByDate.Reverse }}{{ end }}
+<nav class="article-steps">
+  {{ with $pages.Next . }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+  <a href="{{ (site.GetPage "/posts").RelPermalink }}#{{ .Params.channel }}">{{ index $ui .Params.channel }}</a>
+  {{ with $pages.Prev . }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+</nav>
