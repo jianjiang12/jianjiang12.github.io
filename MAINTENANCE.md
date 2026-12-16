@@ -1,6 +1,6 @@
 # Jiang Group 网站维护手册
 
-用 VS Code 的 **Remote - SSH** 连接服务器，打开远端的 `toha-example-site` 文件夹。在 VS Code 里选择「终端 → 新建终端」，应能看到本目录的 `site` 和 `hugo.yaml`。按 `Ctrl+P` 可输入下文的文件路径直接打开。
+用 VS Code 的 **Remote - SSH** 连接服务器，打开服务器上已有的 `toha-example-site` 文件夹（如重新克隆，默认文件夹名为 `jianjiang12.github.io`）。在 VS Code 里选择「终端 → 新建终端」，应能看到本目录的 `site` 和 `hugo.yaml`。按 `Ctrl+P` 可输入下文的文件路径直接打开。
 
 ```bash
 git status -sb
@@ -261,7 +261,7 @@ draft: true
    git log --oneline origin/main..HEAD
    ```
 
-4. 确认这些提交都可以公开后，执行 `git push origin main`。在 [Actions](https://github.com/jianjiang12/toha-example-site/actions) 查看构建和部署，成功后检查[中文首页](https://jianjiang12.github.io/toha-example-site/zh-cn/)和[英文首页](https://jianjiang12.github.io/toha-example-site/)。
+4. 确认这些提交都可以公开后，执行 `git push origin main`。在 [Actions](https://github.com/jianjiang12/jianjiang12.github.io/actions) 查看构建和部署，成功后检查[中文首页](https://jianjiang12.github.io/zh-cn/)和[英文首页](https://jianjiang12.github.io/)。
 
 ### 恢复误改
 

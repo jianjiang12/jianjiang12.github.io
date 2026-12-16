@@ -68,7 +68,7 @@ ssh -N -L 127.0.0.1:1313:127.0.0.1:1313 my-server
 
 ## 保存和发布
 
-本仓库的 `main` 跟踪 [jianjiang12/toha-example-site](https://github.com/jianjiang12/toha-example-site) 的 `origin/main`。在修改前，工作区干净时可运行 `git pull --ff-only`。完成修改后先构建并检查差异。下面示例只提交论文列表。
+本仓库的 `main` 跟踪 [jianjiang12/jianjiang12.github.io](https://github.com/jianjiang12/jianjiang12.github.io) 的 `origin/main`。在修改前，工作区干净时可运行 `git pull --ff-only`。完成修改后先构建并检查差异。下面示例只提交论文列表。
 
 ```bash
 ./site build
@@ -84,10 +84,10 @@ git commit -m "更新代表论文"
 确认要更新 GitHub 时执行 `git push origin main`。首次推送需通过具备该仓库写入权限的 GitHub 账号认证。HTTPS 可用 VS Code 的 GitHub 登录提示。已有可用 GitHub SSH 密钥时，也可按需将远程地址切换为 SSH。
 
 ```bash
-git remote set-url origin git@github.com:jianjiang12/toha-example-site.git
+git remote set-url origin git@github.com:jianjiang12/jianjiang12.github.io.git
 ```
 
-[GitHub Pages](https://github.com/jianjiang12/toha-example-site/settings/pages) 已使用 **GitHub Actions** 作为发布源。推送到 `main` 会触发 [pages.yml](.github/workflows/pages.yml)，可在[仓库 Actions](https://github.com/jianjiang12/toha-example-site/actions) 查看进度。部署成功后打开[中文首页](https://jianjiang12.github.io/toha-example-site/zh-cn/)或[英文首页](https://jianjiang12.github.io/toha-example-site/)。拉取请求只运行构建。也可在 Actions 页面手动运行 main 分支的工作流。
+[GitHub Pages](https://github.com/jianjiang12/jianjiang12.github.io/settings/pages) 已使用 **GitHub Actions** 作为发布源。推送到 `main` 会触发 [pages.yml](.github/workflows/pages.yml)，可在[仓库 Actions](https://github.com/jianjiang12/jianjiang12.github.io/actions) 查看进度。部署成功后打开[中文首页](https://jianjiang12.github.io/zh-cn/)或[英文首页](https://jianjiang12.github.io/)。拉取请求只运行构建。也可在 Actions 页面手动运行 main 分支的工作流。
 
 ## 其他机器上重建
 

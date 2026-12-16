@@ -1,6 +1,20 @@
 {{ $post := and .IsPage (eq .Section "posts") }}
 {{ $ui := (index hugo.Data site.Language.Lang).site }}
 {{ $title := cond (eq .Kind "404") $ui.notFound .Title }}
+{{/* Keep existing bookmarks working after the move from both GitHub project URLs. */}}
+{{ if and hugo.IsProduction (ne .Kind "404") }}
+  {{ $redirect := partial "legacy-redirect.html" . }}
+  {{ $routes := slice .RelPermalink }}
+  {{ if .IsHome }}
+    {{ $routes = $routes | append (cond (eq site.Language.Lang "zh-cn") "/cn/" "/en/") }}
+  {{ end }}
+  {{ range $prefix := slice "toha-example-site" "jiang-group.github.io" }}
+    {{ range $routes }}
+      {{ $path := path.Join $prefix . "index.html" }}
+      {{ $_ := (resources.FromString $path (string $redirect)).RelPermalink }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 <!doctype html>
 <html lang="{{ site.Language.Locale }}">
 <head>

@@ -1,4 +1,4 @@
-module github.com/jianjiang12/toha-example-site
+module github.com/jianjiang12/jianjiang12.github.io
 
 go 1.25
 
