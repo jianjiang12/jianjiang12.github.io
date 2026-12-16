@@ -3,15 +3,15 @@
 {{ $label := (index hugo.Data $lang).sections.resources.inquiry }}
 {{ range hugo.Data.resources }}
   <section class="directory-row" id="{{ .id }}">
-    <h2><i data-feather="{{ .icon }}"></i> {{ index . $lang }}</h2>
+    <h2>{{ partial "helpers/icon.html" .icon }} {{ index . $lang }}</h2>
     <div>
       <p>{{ index .description $lang }}</p>
       <div class="lab-actions">
         {{ range .links }}
-          <a class="text-link" href="{{ .url }}">{{ .name }} <i data-feather="arrow-up-right"></i></a>
+          <a class="text-link" href="{{ .url }}">{{ .name }} {{ partial "helpers/icon.html" "arrow-up-right" }}</a>
         {{ else }}
           {{ $query := replace (querify "subject" (printf "%s · %s · %s" site.Params.groupName (index . $lang) $label)) "+" "%20" }}
-          <a class="text-link" href="{{ printf "mailto:%s?%s" hugo.Data.profile.email $query | safeURL }}"><i data-feather="mail"></i> {{ $label }} · {{ index . $lang }}</a>
+          <a class="text-link" href="{{ printf "mailto:%s?%s" hugo.Data.profile.email $query | safeURL }}">{{ partial "helpers/icon.html" "mail" }} {{ $label }} · {{ index . $lang }}</a>
         {{ end }}
       </div>
     </div>

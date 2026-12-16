@@ -12,7 +12,7 @@ nav.lab-nav {
   .lab-brand {
     gap: .6rem; margin-right: auto; font-size: 1.48rem; font-weight: 700;
     letter-spacing: -.035em; color: var(--ink); white-space: nowrap;
-    b { color: var(--accent); }
+    b { color: var(--accent); font-weight: inherit; }
   }
   .main-links { gap: clamp(1rem, 1.8vw, 1.9rem); font-size: .95rem; }
   .has-submenu {

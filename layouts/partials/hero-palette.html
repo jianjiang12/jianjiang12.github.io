@@ -9,22 +9,30 @@
   (() => {
     const hero = document.getElementById('home')
     const image = hero.querySelector('.panorama')
+    const network = hero.querySelector('.water-network')
+    const sunlight = {{ (partialCached "helpers/water-network.html" "day" "day").RelPermalink }}
+    const moonlight = {{ (partialCached "helpers/water-network.html" "night" "night").RelPermalink }}
     function show(scene) {
-      if (hero.dataset.view === scene.id) return
-      hero.dataset.view = scene.id
       hero.dataset.palette = scene.tone
+      hero.dataset.campus = scene.id
+      const story = hero.querySelector('.hero-news:not([inert])')
+      hero.dataset.view = story ? story.dataset.story + (scene.tone === 'dusk' ? '-night' : '') : scene.id
       image.srcset = scene.srcset
       image.src = scene.src
+      network.src = scene.tone === 'dusk' ? moonlight : sunlight
     }
     {{ if hugo.IsDevelopment }}
     // An explicit gallery preview stays fixed in both languages.
-    const palette = new URLSearchParams(location.search).get('palette')
+    const query = new URLSearchParams(location.search)
     const choices = {{ $choices }}
-    const preview = choices.find(option => option.id === palette)
+    const preview = choices.find(option => option.id === query.get('palette'))
     if (preview) {
+      hero.dataset.preview = 'true'
       show(preview)
+      const original = query.get('water') === 'classic'
+      if (original) network.src = {{ (partialCached "helpers/water-network.html" "classic" "classic").RelPermalink }}
       document.querySelectorAll('.language-link').forEach(link => {
-        link.search = '?palette=' + palette
+        link.search = '?palette=' + preview.id + (original ? '&water=classic' : '')
       })
       return
     }

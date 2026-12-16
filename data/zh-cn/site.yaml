@@ -1,6 +1,14 @@
 description: 厦门大学江健课题组从事表界面动力学模拟、极端环境的物性研究、计算化学方法应用与开发，探索人工智能在计算化学、动力学模拟和材料科学中的应用。
 university: 厦门大学 · 化学化工学院
 focus: 表界面动力学模拟
+hero:
+  label: 首页轮播
+  first: 校园湖景
+  previous: 上一张
+  next: 下一张
+  pause: 暂停轮播
+  play: 开始轮播
+  read: 阅读新闻
 explore: 探索研究方向
 about: 个人简介
 research: 研究

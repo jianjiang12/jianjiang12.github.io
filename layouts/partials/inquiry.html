@@ -1,2 +1,2 @@
 {{ $link := printf "mailto:%s?%s" hugo.Data.profile.email (replace (querify "subject" .subject "body" .body) "+" "%20") }}
-<a class="main-action" href="{{ $link | safeURL }}"><i data-feather="mail"></i>{{ .inquiry }}</a>
+<a class="main-action" href="{{ $link | safeURL }}">{{ partial "helpers/icon.html" "mail" }}{{ .inquiry }}</a>

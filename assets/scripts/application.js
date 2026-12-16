@@ -1,8 +1,6 @@
 import 'bootstrap/js/dist/dropdown'
-import feather from 'feather-icons'
 import './publications'
-
-feather.replace({ 'aria-hidden': 'true' })
+import './hero'
 
 const navbar = document.querySelector('.lab-nav')
 const mobileButton = navbar.querySelector('[aria-controls="lab-menu"]')

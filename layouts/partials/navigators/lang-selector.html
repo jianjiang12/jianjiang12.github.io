@@ -1,7 +1,7 @@
 {{ range .Translations }}
   <li class="nav-item">
     <a class="nav-link language-link" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" href="{{ .RelPermalink }}">
-      <i data-feather="globe" aria-hidden="true"></i> {{ .Language.Label }}
+      {{ partial "helpers/icon.html" "globe" }} {{ .Language.Label }}
     </a>
   </li>
 {{ end }}

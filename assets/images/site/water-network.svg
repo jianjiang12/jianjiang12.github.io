@@ -2,6 +2,7 @@
   <title>Water at a carbon interface</title>
   <desc>Three molecules in an open chain, two hydrogen-bonded pairs, and two dispersed molecules. Dots connect donor hydrogen atoms to neighboring oxygen atoms.</desc>
   <defs>
+    {{ if .classic }}
     <radialGradient id="red" cx=".33" cy=".18" r=".86">
       <stop stop-color="#ffb261"/><stop offset=".24" stop-color="#ff5031"/>
       <stop offset=".49" stop-color="#ef2114"/><stop offset=".76" stop-color="#a30d07"/>
@@ -16,9 +17,11 @@
       <stop stop-color="#fffee8"/><stop offset=".5" stop-color="#ffc587" stop-opacity=".23"/>
       <stop offset="1" stop-color="#753d21" stop-opacity=".6"/>
     </linearGradient>
+    {{ end }}
     <radialGradient id="shade">
       <stop stop-color="#0d151c" stop-opacity=".62"/><stop offset="1" stop-color="#08191b" stop-opacity="0"/>
     </radialGradient>
+    {{ if .classic }}
     <linearGradient id="reflection" x2="0" y2="1">
       <stop stop-color="#d33b26" stop-opacity=".56"/><stop offset="1" stop-color="#fc573b" stop-opacity="0"/>
     </linearGradient>
@@ -43,10 +46,35 @@
         <path d="M-24 12C-66 9-78-6-30-11M63-2Q78 7 30 12" stroke="#fff2c6" stroke-width="1.4" opacity=".57"/>
       </g>
     </g>
+    {{ else }}
+    <!-- The painted atlas has oxygen on the left, hydrogen on the right.
+         Sample each disc in original coordinates irrespective of web resolution. -->
+    {{ $top := cond .night 22 48 }}
+    <image id="paint" width="1254" height="627" href="data:image/webp;base64,{{ .texture }}"/>
+    <g id="O">
+      <svg x="-33" y="-33" width="66" height="66" viewBox="52 {{ $top }} 546 552" overflow="hidden">
+        <use href="#paint"/>
+      </svg>
+    </g>
+    <g id="H">
+      <svg x="-18.5" y="-18.5" width="37" height="37" viewBox="651 {{ $top }} 546 552" overflow="hidden">
+        <use href="#paint"/>
+      </svg>
+    </g>
+    <g id="pool">
+      <ellipse rx="46" ry="10" fill="url(#shade)" opacity=".75"/>
+      <path fill="{{ if .night }}#c98792{{ else }}#cc7355{{ end }}" opacity=".46"
+            d="M-21 1L10 -1 24 3 8 5 -16 4ZM-24 8L-2 6 18 8 10 11 -18 10ZM-16 16L21 14 4 18ZM-3 21L18 20 10 23 -7 24Z"/>
+      <g fill="none" stroke-linecap="round" stroke="{{ if .night }}#99dafa{{ else }}#efffe9{{ end }}">
+        <path d="M-39 1Q-42 5-18 7M-9 7L-2 8M10 7Q41 5 38 1M28-4L33-3" opacity=".72" stroke-width="2"/>
+        <path d="M-46-5Q-71 6-32 10M-24 12L-11 13M18 11Q63 8 54 0M-6 19L9 18" opacity=".53" stroke-width="1.4"/>
+      </g>
+    </g>
+    {{ end }}
     <!-- Local coordinates: O–H = 38, O···O = 114. Only the exposed H···O gap is dotted. -->
     <g id="bond" stroke-linecap="round" stroke-dasharray=".1 8">
-      <path d="M61 0H79" stroke="#183f4b" stroke-width="7.3" opacity=".75"/>
-      <path d="M61 0H79" stroke="#fff8cb" stroke-width="5.4"/>
+      <path d="M61 0H79" stroke="#183f4b" stroke-width="7.3" opacity="{{ if .classic }}.75{{ else }}.36{{ end }}"/>
+      <path d="M61 0H79" stroke="{{ if .night }}#d5f4ff{{ else }}#fff8cb{{ end }}" stroke-width="5.4"/>
     </g>
   </defs>
   <!-- Keep the molecules of each chain in one coordinate system so the

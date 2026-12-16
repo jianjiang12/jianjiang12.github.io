@@ -165,9 +165,22 @@ draft: true
 ### 图片、发布和删除
 
 - **封面**可复用 [assets/images/posts/](assets/images/posts/) 中的图。例中的 `ice` 对应 `ice.png`，`crystal` 对应 `crystal.svg`。换图时把新文件放在该目录，如 `bilayer.png`，两份文章都填 `art: bilayer`，省略路径和扩展名。找不到图时会回退到首页背景。
-- **正文插图**可将 `diagram.png` 放到文章自己的目录，在正文写 `![双层冰结构示意图](diagram.png)`。尽量用相对路径，以兼容 GitHub Pages 项目网址。
+- **正文插图**可将高清 `diagram.png` 放到文章自己的目录，在正文写 `![双层冰结构示意图](diagram.png)`。正文中的本地 JPG 和 PNG 会自动生成最大宽度为 1200 像素的 WebP，宽图还会生成 600 像素版本供小屏选择。需要精确显示线条和文字的图表建议使用 SVG。
 - **准备发布**时，把两份文件里的 `draft: true` 改成 `draft: false` 或删除这一行。草稿可在服务器预览，正式构建会跳过。推送到公开仓库的草稿源码仍然可见。
 - **修改**时直接改对应文件。**删除**时先在 VS Code 全局搜索目录名，更新指向它的链接，再移除该文章目录。删除共用封面前，搜索其他文章是否还引用同一 `art`。
+
+### 网页画质与加载速度
+
+请保留原始高清文件。Hugo 构建时生成用于网页显示的压缩副本。质量参数集中在 [hugo.yaml](hugo.yaml) 的 `params.imageQuality` 下，数值越低，压缩通常越强。调节后用 `./site build` 重新构建，检查电脑和手机的显示效果。
+
+| 参数 | 默认值 | 用途 |
+| --- | --- | --- |
+| `background` | 74 | 首页湖景。浏览器按屏幕选取 960、1280、1600 像素宽或原尺寸的 WebP |
+| `thumbnail` | 70 | 研究和新闻缩略图、个人主页小图、手机新闻轮播图 |
+| `cover` | 76 | 文章封面、正文插图及电脑新闻轮播图 |
+| `portrait` | 82 | 成员头像和个人主页照片 |
+
+打开首页只请求当前昼夜模式的湖景。轮播中的照片先用极小的预览图占位，在轮到该条新闻前或手动选中时加载展示图。文章正文中使用外部网址的图片、动画和 SVG 保留原格式。高清源文件和文章目录都可能公开，请只放可以对外发布的材料。
 
 ## 维护论文清单
 
@@ -224,9 +237,19 @@ draft: true
 
 要调整时段，请修改 [hugo.yaml](hugo.yaml) 中的 `params.features.theme.services`。用 24 小时制整数填写 `dayStart` 和 `nightStart`，满足 `0 ≤ dayStart < nightStart ≤ 23`。页面和下拉菜单会一起更新。`default: auto` 表示按当地时间。
 
-服务器预览中可以[对比昼夜背景和历次配色](http://127.0.0.1:1313/zh-cn/palettes/)，也可以直接查看[原版珊瑚晚霞](http://127.0.0.1:1313/zh-cn/?palette=sunset)。带有 `?palette=` 的链接会固定首图配色，方便对比。去掉这个参数后，首图恢复跟随网站主题。
+### 首页轮播
 
-在 [hugo.yaml](hugo.yaml) 的 `params` 下设置浅色模式的 `background` 和深色模式的 `darkBackground`。正式构建只包含这两种背景。标题、按钮和手机端背景色随之调整，水分子与氢键的图层保持不变。
+首张是校园湖景。之后按日期从新到旧展示三条新闻，每 10 秒切换，点击新闻图或标题即可阅读原文。访客可以用箭头、圆点或手机横滑选图。键盘焦点在轮播控件上时，按左右方向键也能切换。手动选图会暂停，点击播放键可继续。网页切到后台、滚动到首屏以外时，计时会暂停。系统开启「减少动态效果」时默认手动播放。
+
+- 在 [hugo.yaml](hugo.yaml) 的 `params.hero` 中修改 `intervalSeconds`。例如填 `15` 表示每 15 秒切换，填 `0` 默认暂停。修改 `newsCount` 可改变新闻条数，填 `0` 仅显示校园湖景。
+- 在 [content/posts/](content/posts/) 发布 `channel: news` 的文章后，轮播自动读取标题、日期、链接及文章封面。建议选用主体靠近画面中央的横图。新闻需要在列表保留、在轮播隐藏时，给中英文文章的开头各加一行 `hideFromHero: true`，轮播将自动补上下一条新闻。
+- 中文标题可按语义指定断行。例如 `heroBreak: 7` 表示在第七个字后换行，只影响轮播。省略时由浏览器排版。请在电脑和手机上都预览一次。
+
+### 校园湖景与水分子
+
+服务器预览中可对比 [日间手绘版](http://127.0.0.1:1313/zh-cn/?palette=shore)、[日间原版](http://127.0.0.1:1313/zh-cn/?palette=shore&water=classic)、[夜间手绘版](http://127.0.0.1:1313/zh-cn/?palette=shore-night) 和 [夜间原版](http://127.0.0.1:1313/zh-cn/?palette=shore-night&water=classic)，也可以[查看历次配色](http://127.0.0.1:1313/zh-cn/palettes/)。配色预览会固定首图，回到[普通首页](http://127.0.0.1:1313/zh-cn/)即可恢复轮播。
+
+在 [hugo.yaml](hugo.yaml) 的 `params` 下设置浅色模式的 `background` 和深色模式的 `darkBackground`。正式构建只包含选定的两张校园底图。[手绘原子](assets/images/site/water-gouache.png)上排对应日光、下排对应月光，左列为氧，右列为氢。水分子朝向与氢键由 [SVG 模板](assets/images/site/water-network.svg) 定位，换底图时无需重画。
 
 | 配色 | 背景文件路径 |
 | --- | --- |

@@ -1,0 +1,15 @@
+{{- /* Only transform local, static raster images in a Markdown page bundle. */ -}}
+{{- $image := .Page.Resources.Get .Destination -}}
+{{- if and $image (in (slice "image/jpeg" "image/png") $image.MediaType.Type) -}}
+  {{- $quality := site.Params.imageQuality.cover -}}
+  {{- $width := int (math.Min 1200 $image.Width) -}}
+  {{- $large := $image.Resize (printf "%dx webp q%d" $width $quality) -}}
+  <img src="{{ $large.RelPermalink }}" alt="{{ .PlainText }}" width="{{ $large.Width }}" height="{{ $large.Height }}"
+       {{ if gt $width 600 }}
+         {{ $small := $image.Resize (printf "600x webp q%d" $quality) }}
+         srcset="{{ $small.RelPermalink }} 600w, {{ $large.RelPermalink }} {{ $width }}w" sizes="(max-width: 720px) 88vw, 840px"
+       {{ end }}
+       {{ with .Title }}title="{{ . }}"{{ end }} loading="lazy" decoding="async" style="max-width: 100%; height: auto">
+{{- else -}}
+  <img src="{{ .Destination }}" alt="{{ .PlainText }}" {{ with .Title }}title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

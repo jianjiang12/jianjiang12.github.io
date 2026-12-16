@@ -1,6 +1,9 @@
 {{ $image := resources.Get . }}
-{{ $wide := $image.Process "webp q90" }}
-{{ $small := $image.Resize "1280x webp q88" }}
+{{ $format := printf "webp q%d" site.Params.imageQuality.background }}
+{{ $wide := $image.Process $format }}
+{{ $medium := $image.Resize (printf "1600x %s" $format) }}
+{{ $small := $image.Resize (printf "1280x %s" $format) }}
+{{ $compact := $image.Resize (printf "960x %s" $format) }}
 {{ $id := "sunset" }}
 {{ $tone := "sunset" }}
 {{ range where hugo.Data.palettes "image" . }}
@@ -8,4 +11,4 @@
   {{ $tone = .tone | default .id }}
 {{ end }}
 {{ return (dict "id" $id "tone" $tone "src" $wide.RelPermalink "small" $small.RelPermalink
-    "srcset" (printf "%s 1280w, %s %dw" $small.RelPermalink $wide.RelPermalink $wide.Width)) }}
+    "srcset" (printf "%s 960w, %s 1280w, %s 1600w, %s %dw" $compact.RelPermalink $small.RelPermalink $medium.RelPermalink $wide.RelPermalink $wide.Width)) }}

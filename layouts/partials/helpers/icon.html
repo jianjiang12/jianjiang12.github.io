@@ -1,0 +1,7 @@
+{{- /* Use the name as a lookup key only. The SVG paths come from the pinned Feather package. */ -}}
+{{- $icons := os.ReadFile "node_modules/feather-icons/dist/icons.json" | transform.Unmarshal -}}
+{{- with index $icons . -}}
+  <svg class="feather feather-{{ $ }}" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ . | safeHTML }}</svg>
+{{- else -}}
+  {{- errorf "Unknown Feather icon %q" $ -}}
+{{- end -}}

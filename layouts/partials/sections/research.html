@@ -2,7 +2,7 @@
 <section id="research" class="container academic">
   <div class="lab-heading">
     <h2>{{ .section.name }}</h2>
-    <a class="text-link" href="{{ (site.GetPage "/posts").RelPermalink }}#research">{{ $ui.allResearch }} <i data-feather="arrow-right"></i></a>
+    <a class="text-link" href="{{ (site.GetPage "/posts").RelPermalink }}#research">{{ $ui.allResearch }} {{ partial "helpers/icon.html" "arrow-right" }}</a>
   </div>
   <div class="stories research-topics">
     {{ range (where site.RegularPages "Params.channel" "research").ByWeight }}{{ partial "post-card.html" . }}{{ end }}

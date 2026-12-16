@@ -7,4 +7,5 @@
 {{ with resources.Get site.Params.logo.favicon }}
   <link rel="icon" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}">
 {{ end }}
+<link rel="preload" as="font" type="font/woff2" href="{{ "files/mulish-latin-variable-wghtOnly-normal.woff2" | relURL }}" crossorigin>
 {{ partial "helpers/style-bundle.html" . }}

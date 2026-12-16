@@ -14,6 +14,7 @@
 {{ end }}
 {{ if not $asset }}{{ $asset = resources.Get site.Params.background }}{{ end }}
 {{ if and $width (ne $asset.MediaType.SubType "svg") }}
-  {{ $asset = $asset.Resize (printf "%s webp q86" $width) }}
+  {{ $quality := cond (eq $width "1200x") site.Params.imageQuality.cover site.Params.imageQuality.thumbnail }}
+  {{ $asset = $asset.Resize (printf "%s webp q%d" $width $quality) }}
 {{ end }}
 {{ return $asset }}

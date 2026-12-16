@@ -112,8 +112,12 @@
     </g>
   </defs>
 
-  <rect width="800" height="450" fill="url(#sky)"/>
-  <ellipse cx="395" cy="209" rx="387" ry="272" fill="url(#aura)"/>
+  <!-- The homepage supplies a theme-aware background behind this drawing. -->
+  <style>#banner:target { display: none; }</style>
+  <g id="banner">
+    <rect width="800" height="450" fill="url(#sky)"/>
+    <ellipse cx="395" cy="209" rx="387" ry="272" fill="url(#aura)"/>
+  </g>
   <g fill="url(#haze)">
     <circle cx="76" cy="165" r="47"/><circle cx="123" cy="215" r="15"/>
     <circle cx="185" cy="38" r="24"/><circle cx="676" cy="264" r="23"/>

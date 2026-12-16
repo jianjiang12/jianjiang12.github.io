@@ -2,7 +2,6 @@
 {{ if hugo.IsDevelopment }}
   {{ $lang := site.Language.Lang }}
   {{ $ui := (index hugo.Data $lang).site }}
-  {{ $network := resources.Get "images/site/water-network.svg" | fingerprint }}
   <style>
     .type-palettes .lab-page { padding-block: 2.25rem; }
     .type-palettes .lab-page h1 { margin-bottom: .5rem; font-size: 2rem; }
@@ -24,6 +23,8 @@
   <div class="palette-grid">
     {{ range hugo.Data.palettes }}
       {{ $bg := partialCached "helpers/panorama.html" .image .image }}
+      {{ $light := cond (eq $bg.tone "dusk") "night" "day" }}
+      {{ $network := partialCached "helpers/water-network.html" $light $light }}
       <a href="{{ site.Home.RelPermalink }}?palette={{ .id }}">
         <div class="palette-scene" data-palette="{{ $bg.tone }}" aria-hidden="true">
           <img src="{{ $bg.small }}" alt="">
@@ -38,7 +39,7 @@
           <span class="swatches" aria-hidden="true">
             {{ range .swatches }}<i style="background-color:{{ . }}"></i>{{ end }}
           </span>
-          <i data-feather="arrow-right" aria-hidden="true"></i>
+          {{ partial "helpers/icon.html" "arrow-right" }}
         </div>
       </a>
     {{ end }}

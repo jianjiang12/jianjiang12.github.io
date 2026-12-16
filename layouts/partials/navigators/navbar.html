@@ -14,7 +14,7 @@
       <li><a href="{{ $home }}#about">{{ $ui.about }}</a></li>
       <li class="has-submenu">
         <a href="{{ $home }}#research">{{ $ui.research }}</a>
-        <button type="button" aria-label="{{ $ui.research }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="research-links"><i data-feather="chevron-down"></i></button>
+        <button type="button" aria-label="{{ $ui.research }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="research-links">{{ partial "helpers/icon.html" "chevron-down" }}</button>
         <ul id="research-links">
           <li><a href="{{ $posts }}#research">{{ $ui.allResearch }}</a></li>
           {{ range (where site.RegularPages "Params.channel" "research").ByWeight }}
@@ -24,7 +24,7 @@
       </li>
       <li class="has-submenu">
         <a href="{{ $home }}#news">{{ $ui.news }}</a>
-        <button type="button" aria-label="{{ $ui.news }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="news-links"><i data-feather="chevron-down"></i></button>
+        <button type="button" aria-label="{{ $ui.news }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="news-links">{{ partial "helpers/icon.html" "chevron-down" }}</button>
         <ul id="news-links">
           <li><a href="{{ $posts }}#news">{{ $ui.allNews }}</a></li>
           {{ range slice "papers" "updates" }}<li><a href="{{ $posts }}#{{ . }}">{{ index $ui.category . }}</a></li>{{ end }}
@@ -32,7 +32,7 @@
       </li>
       <li class="has-submenu">
         <a href="{{ $members }}">{{ $ui.members }}</a>
-        <button type="button" aria-label="{{ $ui.members }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="member-links"><i data-feather="chevron-down"></i></button>
+        <button type="button" aria-label="{{ $ui.members }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="member-links">{{ partial "helpers/icon.html" "chevron-down" }}</button>
         <ul id="member-links">
           <li><a href="{{ $members }}">{{ $ui.allMembers }}</a></li>
           {{ range hugo.Data.members }}
@@ -43,7 +43,7 @@
       <li><a href="{{ (site.GetPage "/publications").RelPermalink }}">{{ $ui.publications }}</a></li>
       <li class="has-submenu">
         <a href="{{ $resources }}">{{ $ui.resources }}</a>
-        <button type="button" aria-label="{{ $ui.resources }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="resources-links"><i data-feather="chevron-down"></i></button>
+        <button type="button" aria-label="{{ $ui.resources }} · {{ $ui.menu }}" aria-expanded="false" aria-controls="resources-links">{{ partial "helpers/icon.html" "chevron-down" }}</button>
         <ul id="resources-links">
           {{ range hugo.Data.resources }}
             <li><a href="{{ $resources }}#{{ .id }}">{{ index . $lang }}</a></li>
@@ -55,7 +55,7 @@
     <ul class="lab-tools">
       {{ partial "navigators/lang-selector.html" . }}
       {{ partial "navigators/theme-selector.html" . }}
-      <li class="menu-switch"><button type="button" aria-controls="lab-menu" aria-expanded="false" aria-label="{{ $ui.menu }}"><i data-feather="menu"></i></button></li>
+      <li class="menu-switch"><button type="button" aria-controls="lab-menu" aria-expanded="false" aria-label="{{ $ui.menu }}">{{ partial "helpers/icon.html" "menu" }}</button></li>
     </ul>
   </div>
 </nav>

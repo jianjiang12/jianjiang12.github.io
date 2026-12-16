@@ -1,7 +1,7 @@
 {{ define "content" }}
 {{ if hugo.IsDevelopment }}
   {{ $ui := (index hugo.Data site.Language.Lang).site }}
-  {{ $network := resources.Get "images/site/water-network.svg" | fingerprint }}
+  {{ $network := partialCached "helpers/water-network.html" "day" "day" }}
   <style>
     .type-landscapes .lab-page { padding-block: 2rem; }
     .type-landscapes .lab-page > h1 { font-size: clamp(1.65rem, 3vw, 2rem); margin: 0 0 .4rem; }
@@ -49,7 +49,7 @@
   <div id="scene-overview">
     <div class="scene-intro">
       <span>{{ .Params.intro }}</span>
-      <a class="text-link" href="{{ site.Home.RelPermalink }}">{{ .Params.original }} <i data-feather="arrow-up-right"></i></a>
+      <a class="text-link" href="{{ site.Home.RelPermalink }}">{{ .Params.original }} {{ partial "helpers/icon.html" "arrow-up-right" }}</a>
     </div>
     {{ range $group, $items := slice .Params.campus .Params.city }}
       {{ if $group }}<h2>{{ $.Params.more }}</h2>{{ end }}
@@ -65,7 +65,7 @@
               <b lang="en">{{ index site.Params.headline 0 }}<br>{{ index site.Params.headline 1 }}</b>
               {{ with $ui.focus }}<span>{{ . }}</span>{{ end }}
             </div>
-            <div class="scene-label"><span>{{ printf "%02d" (add (mul $group 4) $i 1) }}</span><b>{{ $scene.title }}</b><i data-feather="arrow-up-right"></i></div>
+            <div class="scene-label"><span>{{ printf "%02d" (add (mul $group 4) $i 1) }}</span><b>{{ $scene.title }}</b>{{ partial "helpers/icon.html" "arrow-up-right" }}</div>
             <div class="scene-caption">{{ $scene.caption }}</div>
           </a>
         {{ end }}

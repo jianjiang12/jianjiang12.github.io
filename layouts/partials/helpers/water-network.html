@@ -1,0 +1,8 @@
+{{/* Keep the hand-placed H–O–H geometry shared by both lighting states. */}}
+{{/* Send only the row used in this lighting state. */}}
+{{ $anchor := cond (eq . "night") "bottom" "top" }}
+{{ $row := (resources.Get "images/site/water-gouache.png").Crop (printf "1254x627 %s" $anchor) }}
+{{ $texture := $row.Resize "288x webp q83" }}
+{{ $atoms := dict "classic" (eq . "classic") "night" (eq . "night") "texture" (base64Encode $texture.Content) }}
+{{ $path := printf "images/site/water-network-%s.svg" . }}
+{{ return (resources.Get "images/site/water-network.svg" | resources.ExecuteAsTemplate $path $atoms | fingerprint) }}

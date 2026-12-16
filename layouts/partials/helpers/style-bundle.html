@@ -1,0 +1,9 @@
+{{- $options := partial "helpers/get-sass-options.html" | merge (dict "targetPath" "application.css") -}}
+{{- $scss := resources.Get "styles/application.template.scss" | resources.ExecuteAsTemplate "styles/application.scss" . -}}
+{{- $css := $scss | css.Sass $options | fingerprint -}}
+{{- if and .IsHome hugo.IsProduction -}}
+  {{/* Paint the homepage without a render-blocking stylesheet round trip. */}}
+  <style>{{ $css.Content | safeCSS }}</style>
+{{- else -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- end -}}

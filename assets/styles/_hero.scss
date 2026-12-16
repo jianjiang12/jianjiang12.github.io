@@ -1,0 +1,100 @@
+// Keep the campus scene in flow so changing stories never shifts the next section.
+.lab-hero .hero-stage {
+  position: relative; isolation: isolate; width: 100%; height: 100%;
+}
+.hero-news {
+  --canvas: #e3f5ff;
+  position: absolute; inset: 0; z-index: 1; overflow: hidden;
+  background: var(--canvas); color: var(--hero-ink); text-decoration: none;
+  transition: opacity .55s ease, visibility .55s;
+  &[inert] { opacity: 0; visibility: hidden; pointer-events: none; }
+  &[data-art="slit"] { --canvas: radial-gradient(ellipse at 70% 48%, #fff9ee, #ffe5d9 64%, #ffefe7); }
+  &[data-art="crystal"] { --canvas: radial-gradient(ellipse at 70% 48%, #e6fcff, #bee4f6 62%, #ddf4ff); }
+  &[data-art="campus"] { --canvas: #e1f0fc; }
+  &:hover { color: var(--hero-ink); text-decoration: none; }
+  &:focus-visible { outline-offset: -5px; }
+  img {
+    position: absolute; inset: 0 0 0 auto; width: 63%; height: 100%; object-fit: cover;
+    mask-image: linear-gradient(to right, transparent, #000 27%);
+  }
+  .container { position: relative; }
+  .eyebrow time { font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+  h2 {
+    font-size: clamp(1.85rem, 3.6vw, 3.65rem); line-height: 1.16; font-weight: 700;
+    letter-spacing: -.035em; max-width: 42%; margin: 1.4rem 0 1.75rem;
+    color: inherit; text-wrap: balance; overflow-wrap: anywhere;
+  }
+  .hero-read {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: 1rem; font-weight: 700; color: var(--hero-label);
+    border-bottom: 1px solid currentColor; padding-bottom: .25rem;
+    svg { transition: transform .2s; }
+  }
+  &:hover .hero-read svg { transform: translate(2px, -2px); }
+}
+html:lang(zh-CN) .hero-news h2 { line-height: 1.35; letter-spacing: .015em; }
+[data-palette="dusk"] .hero-news {
+  --canvas: #0a2b49;
+  &[data-art="slit"] { --canvas: radial-gradient(ellipse at 70% 48%, #494168, #172c4a 57%, #0a2540); }
+  &[data-art="crystal"] { --canvas: radial-gradient(ellipse at 70% 48%, #1a647e, #0d3352 58%, #092241); }
+  img { filter: brightness(.86) saturate(.89); mask-image: linear-gradient(to right, transparent, #000 36%); }
+}
+.hero-controls:not([hidden]) {
+  position: absolute; z-index: 2; left: 6.5%; bottom: clamp(1.4rem, 3vw, 3rem);
+  display: flex; align-items: center; padding: 1px 5px;
+  background: rgba(5, 36, 56, .76); color: white; border-radius: 2rem;
+  box-shadow: 0 1px 8px #072a4014; backdrop-filter: blur(10px);
+  button {
+    display: grid; place-items: center; height: 40px; width: 38px;
+    border: 0; background: none; color: inherit; padding: 0; border-radius: 50%;
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+    &:hover { background: #ffffff1c; }
+    svg { width: 19px; height: 19px; }
+  }
+  [data-slide] {
+    width: 25px; border-radius: .4rem;
+    &::before {
+      content: ""; width: 7px; height: 7px; border-radius: 6px;
+      background: currentColor; opacity: .52; transition: width .3s, opacity .3s;
+    }
+    &[aria-current]::before { width: 20px; opacity: 1; }
+    &:hover::before { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { &::before { transition: none; } }
+  }
+  [data-toggle] {
+    position: relative; margin-left: .25rem;
+    &::before { position: absolute; content: ""; left: -2px; width: 1px; height: 16px; background: currentColor; opacity: .3; }
+    svg { width: 15px; height: 15px; fill: currentColor; }
+    &[data-playing=true] .feather-play, &[data-playing=false] .feather-pause { display: none; }
+  }
+}
+@media (min-width: 1656px) {
+  .hero-controls:not([hidden]) { left: calc(50% - 720px); }
+}
+@media (max-width: 880px) {
+  .hero-controls:not([hidden]) { left: 5%; }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  // Keep the full scientific illustration visible in a tall tablet banner.
+  .hero-news img[src$="#banner"] {
+    height: auto; top: 50%; transform: translateY(-50%);
+    mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent),
+                linear-gradient(to right, transparent, #000 23%);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 720px) {
+  .lab-hero .hero-stage { height: auto; }
+  .hero-news {
+    img { width: 100%; height: 57vw; inset: auto 0 0; }
+    img, [data-palette="dusk"] & img { mask-image: linear-gradient(to bottom, transparent, #000 18%); }
+    h2 { max-width: none; font-size: clamp(1.35rem, 6.8vw, 2.7rem); margin: .85rem 0 1.1rem; }
+    .hero-read { font-size: .92rem; }
+  }
+  .hero-controls:not([hidden]) {
+    position: static; justify-content: center; padding: 2px 0;
+    color: var(--ink); background: var(--paper); border-radius: 0; box-shadow: none;
+    button { width: 44px; height: 44px; }
+    [data-slide] { width: 32px; }
+  }
+}

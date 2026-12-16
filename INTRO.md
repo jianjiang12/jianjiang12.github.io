@@ -41,7 +41,7 @@ ssh -N -L 127.0.0.1:1313:127.0.0.1:1313 my-server
 | 招募详情与邮件模板 | [加入我们](content/join/) · [中文邮件](data/zh-cn/sections/join.yaml) · [英文邮件](data/en/sections/join.yaml) |
 | 导航标志文字与两种语言共用的英文主标题 | [hugo.yaml](hugo.yaml) 中的 `params.groupName` 和 `params.headline` |
 | 首页副标题、导航名称、新闻分类和站点简介 | [中文](data/zh-cn/site.yaml) · [英文](data/en/site.yaml) |
-| 首页背景 | 默认按访客当地时间在 07:00 和 19:00 切换昼夜。可手动选择浅色、深色或跟随系统。[昼夜预览与原版](http://127.0.0.1:1313/zh-cn/palettes/) · [调整时段和背景](MAINTENANCE.md#首页导航资源与邮件) · [水分子与氢键](assets/images/site/water-network.svg) · [图片来源与生成提示词](ASSETS.md) |
+| 首页背景 | 校园湖景与三条近期新闻每 10 秒轮播。校园和手绘水分子默认按访客当地时间在 07:00 和 19:00 切换昼夜。[管理轮播](MAINTENANCE.md#首页轮播) · [对比新旧水分子](MAINTENANCE.md#校园湖景与水分子) · [调整时段](MAINTENANCE.md#首页导航资源与邮件) · [图片来源与生成提示词](ASSETS.md) |
 | 栏目模板与样式 | [layouts/partials/sections/](layouts/partials/sections/) · [assets/styles/override.scss](assets/styles/override.scss) |
 | 正式网址、主题与语言 | [hugo.yaml](hugo.yaml) |
 

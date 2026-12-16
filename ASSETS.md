@@ -1,6 +1,6 @@
 # Jiang Group 图片记录
 
-首页的校园背景和研究方向的插图用内置 ImageGen 生成，首页水分子单独用 SVG 绘制。图中以红球表示氧原子、白球表示氢原子。插图用于解释研究主题，晶格、分子位置和建筑相对位置均为艺术示意。Hugo 在构建时生成展示用的 WebP 图片。
+首页的校园背景、水分子手绘纹理和研究方向插图用内置 ImageGen 生成。水分子与氢键用 SVG 排布，红球表示氧原子、白球表示氢原子。插图用于解释研究主题，晶格、分子位置和建筑相对位置均为艺术示意。Hugo 在构建时生成展示用的 WebP 图片。
 
 ## 照片与插图
 
@@ -18,6 +18,14 @@
 - [马尾](assets/images/members/avatar-ponytail.png)、[短发](assets/images/members/avatar-bob.png)和[长发](assets/images/members/avatar-long.png)三款示意头像由 ImageGen 根据通用头像生成。发型和配色用于区分成员卡片，未使用本人照片。
 
 ## ImageGen 提示词
+
+### 湖景中的手绘水分子
+
+内置 ImageGen 以榕荫远眺的日间图、夜间图为光照和笔触参考，生成了一张[透明底的原子图](assets/images/site/water-gouache.png)。[构建模板](layouts/partials/helpers/water-network.html)将缩小后的纹理嵌入水分子 SVG，日间用上排，夜间用下排。两版共用分子坐标，水面倒影和氢键颜色随光照变化。轮播中的新闻直接使用各自的文章配图。
+
+```text
+Use case: illustration-story. Asset type: ONE square transparent sprite atlas for a scientific illustration of H2O over a lake. Images 1 (day) and 2 (night) are light, color and BRUSHWORK references ONLY. Deliver an isolated 2 × 2 grid of exactly FOUR separate ROUND ATOMS aligned in a square, like little hand painted gouache spheres. No landscape in output. All four spheres EXACTLY the SAME SIZE, each filling 83% of its quadrant, centered exactly on the quadrant center, fully separated by clear air, entire contour visible. Top left is a muted vermilion coral red oxygen atom sunlit by day. Top right a white ivory hydrogen atom sunlit by day. Bottom left the SAME coral red oxygen in deep blue moonlight, still predominantly ruby red with cool dusky wine shadows. Bottom right white hydrogen in moonlight with pale ice blue shadows. Light from above left. Match the delicate painterly anime background illustration of the reference: build the shading out of gentle visible overlapping gouache strokes, soft broken edges of paint, subtly faceted groups of color, soft ambient sky and turquoise lake bounce light catching the lower edges, one small off-white brushstroke highlight. Slight grain of paint. Keep colored solid interiors opaque. Designed to read very small. Transparent alpha all around each sphere, no lines or dividers, no halo or ground or cast shadows, no text or symbols, no chemical letters, no connections, no extra objects, no scenery, no chrome, no glossy plastic, no dark cartoon outlines, no gradients from a computer renderer.
+```
 
 以下四张使用内置 ImageGen 生成。背景源图约为 2.4∶1，水分子由网页另行叠加。
 

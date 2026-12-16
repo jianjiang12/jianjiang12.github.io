@@ -255,7 +255,7 @@ html[lang="zh-CN"] {
   }
 }
 @media (min-width: 721px) and (max-width: 1199px) {
-  .kind-home .lab-hero[data-view^="shore"]::before {
+  .kind-home .lab-hero[data-campus^="shore"] .hero-stage::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
     background: radial-gradient(ellipse 48% 50% at 19% 8%, var(--hero-sky) 16%, transparent 85%);
   }
@@ -272,8 +272,8 @@ html[lang="zh-CN"] {
   .lab-hero { height: 470px; }
   .lab-hero .panorama { object-position: 46% center; }
   // Keep the main building to the right without cutting off its neighbours.
-  .kind-home .lab-hero[data-view^="shore"] .panorama { object-position: 85% bottom; }
-  .kind-home .lab-hero[data-view^="jiageng"] .panorama { object-position: 93% bottom; }
+  .kind-home .lab-hero[data-campus^="shore"] .panorama { object-position: 85% bottom; }
+  .kind-home .lab-hero[data-campus^="jiageng"] .panorama { object-position: 93% bottom; }
   .lab-hero .container h1 { font-size: 3.8vw; }
   .recruit { gap: 4%; }
   .history li { grid-template-columns: 7.5rem 1fr; }
@@ -296,7 +296,7 @@ html[lang="zh-CN"] {
   .lab-hero {
     height: auto; display: block;
     .container { padding-top: 2.6rem; padding-bottom: 0; }
-    &::after { content: ''; display: block; height: 57vw; }
+    .hero-stage::after { content: ''; display: block; height: 57vw; }
     .panorama {
       inset: auto 0 0; height: 74vw; object-position: right bottom;
       mask-image: linear-gradient(to bottom, transparent, black 30%);
@@ -307,7 +307,7 @@ html[lang="zh-CN"] {
     .research-focus { max-width: 100%; margin-top: .9rem; }
   }
   .lab-hero .lab-actions, html a.main-action { font-size: .88rem; }
-  .kind-home .lab-hero[data-view^="shore"] .lab-actions a:not(.main-action) {
+  .kind-home .lab-hero[data-campus^="shore"] .lab-actions a:not(.main-action) {
     padding: .75rem .9rem; border-radius: .55rem; background: var(--hero-secondary);
   }
   html a.main-action { padding: .75rem 1rem; }
@@ -326,6 +326,7 @@ html[lang="zh-CN"] {
   footer.credits .container { justify-content: space-between; }
   .recruit aside { grid-row: 1; padding: 1.35rem; }
 }
+@import "hero";
 @media (prefers-reduced-motion: reduce) {
   html, * { scroll-behavior: auto !important; transition: none !important; }
 }

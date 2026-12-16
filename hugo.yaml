@@ -36,6 +36,15 @@ params:
   headline: ['Molecular Dynamics', 'at Surfaces & Interfaces']
   background: images/site/xiamen-coast-shore.png
   darkBackground: images/site/xiamen-dusk-shore.png
+  hero:
+    intervalSeconds: 10
+    newsCount: 3
+  # WebP encodings for display only. Source images stay at full resolution.
+  imageQuality:
+    background: 74
+    thumbnail: 70
+    cover: 76
+    portrait: 82
   logo:
     main: images/site/molecule.svg
     inverted: images/site/molecule.svg

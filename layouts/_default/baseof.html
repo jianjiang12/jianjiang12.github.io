@@ -36,7 +36,7 @@
     <main class="container wrapper">
       <aside class="article-nav">
         {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
-        <a class="text-link" href="{{ (site.GetPage "/posts").RelPermalink }}#{{ .Params.channel }}"><i data-feather="arrow-left"></i> {{ index $ui .Params.channel }}</a>
+        <a class="text-link" href="{{ (site.GetPage "/posts").RelPermalink }}#{{ .Params.channel }}">{{ partial "helpers/icon.html" "arrow-left" }} {{ index $ui .Params.channel }}</a>
         {{ $siblings := where site.RegularPages "Params.channel" .Params.channel }}
         {{ if eq .Params.channel "news" }}{{ $siblings = $siblings.ByDate.Reverse }}{{ end }}
         {{ range $siblings }}

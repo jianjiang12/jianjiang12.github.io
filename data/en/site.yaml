@@ -1,5 +1,13 @@
 description: The Jiang Group at Xiamen University studies surface and interface dynamics and matter under extreme conditions, develops computational chemistry methods, and applies AI to chemistry, molecular simulations and materials science.
 university: Xiamen University
+hero:
+  label: Homepage slideshow
+  first: Campus lake
+  previous: Previous slide
+  next: Next slide
+  pause: Pause slideshow
+  play: Play slideshow
+  read: Read story
 explore: Explore research
 about: About the PI
 research: Research

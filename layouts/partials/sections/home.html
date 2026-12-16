@@ -1,18 +1,65 @@
 {{ $ui := (index hugo.Data site.Language.Lang).site }}
 {{ $bg := partialCached "helpers/panorama.html" site.Params.background site.Params.background }}
-<header id="home" class="lab-hero" data-palette="{{ $bg.tone }}" data-view="{{ $bg.id }}">
-  <img class="panorama" src="{{ $bg.src }}" srcset="{{ $bg.srcset }}" sizes="(max-width: 720px) 175vw, 100vw" alt="" fetchpriority="high">
-  {{ partial "hero-palette.html" $bg }}
-  {{ with resources.Get "images/site/water-network.svg" | fingerprint }}
-    <img class="panorama water-network" src="{{ .RelPermalink }}" alt="" aria-hidden="true">
-  {{ end }}
-  <div class="container">
-    <p class="eyebrow">{{ $ui.university }}</p>
-    <h1 lang="en">{{ index site.Params.headline 0 }}<br>{{ index site.Params.headline 1 }}</h1>
-    {{ with $ui.focus }}<p class="research-focus">{{ . }}</p>{{ end }}
-    <div class="lab-actions">
-      <a href="#research" class="main-action">{{ $ui.explore }} <i data-feather="arrow-down"></i></a>
-      <a href="{{ (site.GetPage "/join").RelPermalink }}">{{ $ui.join }} <i data-feather="arrow-up-right"></i></a>
+{{ $light := cond (eq $bg.tone "dusk") "night" "day" }}
+{{ $water := partialCached "helpers/water-network.html" $light $light }}
+{{ $news := slice }}
+{{ if .IsHome }}
+  {{ $posts := where site.RegularPages "Params.channel" "news" }}
+  {{ $news = first site.Params.hero.newsCount (where $posts.ByDate.Reverse "Params.hidefromhero" "ne" true) }}
+{{ end }}
+<header id="home" class="lab-hero" data-palette="{{ $bg.tone }}" data-campus="{{ $bg.id }}" data-view="{{ $bg.id }}" aria-label="{{ $ui.hero.label }}">
+  <div class="hero-stage">
+    <div class="hero-intro">
+      {{/* Assign only the selected theme's URLs, including on a first visit at night. */}}
+      <img class="panorama" sizes="100vw" alt="" fetchpriority="high">
+      <img class="panorama water-network" {{ if not .IsHome }}src="{{ $water.RelPermalink }}"{{ end }} alt="" aria-hidden="true">
+      <noscript>
+        <img class="panorama" src="{{ $bg.src }}" srcset="{{ $bg.srcset }}" sizes="100vw" alt="">
+        <img class="panorama water-network" src="{{ $water.RelPermalink }}" alt="">
+      </noscript>
+      <div class="container">
+        <p class="eyebrow">{{ $ui.university }}</p>
+        <h1 lang="en">{{ index site.Params.headline 0 }}<br>{{ index site.Params.headline 1 }}</h1>
+        {{ with $ui.focus }}<p class="research-focus">{{ . }}</p>{{ end }}
+        <div class="lab-actions">
+          <a href="#research" class="main-action">{{ $ui.explore }} {{ partial "helpers/icon.html" "arrow-down" }}</a>
+          <a href="{{ (site.GetPage "/join").RelPermalink }}">{{ $ui.join }} {{ partial "helpers/icon.html" "arrow-up-right" }}</a>
+        </div>
+      </div>
     </div>
+    {{ range $news }}
+      {{ $image := partial "helpers/get-hero.html" . }}
+      <a class="hero-news" data-story="{{ .File.ContentBaseName }}" data-art="{{ .Params.art }}" href="{{ .RelPermalink }}" inert>
+        {{ if eq $image.MediaType.SubType "svg" }}
+          <img src="{{ $image.RelPermalink }}{{ if in (slice "slit" "crystal") .Params.art }}#banner{{ end }}" alt="" fetchpriority="low">
+        {{ else }}
+          {{ $preview := $image.Resize "48x webp q40" }}
+          {{ $mobile := partial "helpers/get-hero.html" (dict "context" . "width" "840x") }}
+          {{ $desktop := partial "helpers/get-hero.html" (dict "context" . "width" "1200x") }}
+          <img src="data:image/webp;base64,{{ base64Encode $preview.Content }}" alt="" fetchpriority="low"
+               data-mobile="{{ $mobile.RelPermalink }}" data-src="{{ $desktop.RelPermalink }}">
+        {{ end }}
+        <div class="container">
+          <p class="eyebrow">{{ $ui.news }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
+          <h2>{{ if .Params.heroBreak }}{{ substr .Title 0 .Params.heroBreak }}<br>{{ substr .Title .Params.heroBreak }}{{ else }}{{ .Title }}{{ end }}</h2>
+          <span class="hero-read">{{ $ui.hero.read }} {{ partial "helpers/icon.html" "arrow-up-right" }}</span>
+        </div>
+      </a>
+    {{ end }}
   </div>
+  {{ if $news }}
+    <div class="hero-controls" data-interval="{{ site.Params.hero.intervalSeconds }}" hidden>
+      <button type="button" data-prev aria-label="{{ $ui.hero.previous }}" title="{{ $ui.hero.previous }}">{{ partial "helpers/icon.html" "chevron-left" }}</button>
+      <button type="button" data-slide aria-label="{{ $ui.hero.first }}" title="{{ $ui.hero.first }}" aria-current="true"></button>
+      {{ range $news }}
+        <button type="button" data-slide aria-label="{{ .Title }}" title="{{ .Title }}"></button>
+      {{ end }}
+      <button type="button" data-next aria-label="{{ $ui.hero.next }}" title="{{ $ui.hero.next }}">{{ partial "helpers/icon.html" "chevron-right" }}</button>
+      <button type="button" data-toggle data-play="{{ $ui.hero.play }}" data-pause="{{ $ui.hero.pause }}">
+        {{ partial "helpers/icon.html" "play" }}{{ partial "helpers/icon.html" "pause" }}
+      </button>
+      <span class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
+    </div>
+  {{ end }}
+  {{ partial "hero-palette.html" $bg }}
 </header>

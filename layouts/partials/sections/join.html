@@ -1,7 +1,7 @@
 <section id="join" class="container academic join">
   <div><h2>{{ .section.name }}</h2><p>{{ .summary }}</p></div>
   <div class="lab-actions">
-    <a class="text-link" href="{{ (site.GetPage "/join").RelPermalink }}">{{ .details }} <i data-feather="arrow-right"></i></a>
+    <a class="text-link" href="{{ (site.GetPage "/join").RelPermalink }}">{{ .details }} {{ partial "helpers/icon.html" "arrow-right" }}</a>
     {{ partial "inquiry.html" . }}
   </div>
 </section>
